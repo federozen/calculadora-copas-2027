@@ -1,0 +1,1322 @@
+{
+  "version": 1,
+  "anio": 2027,
+  "ejemplo": false,
+  "actualizado": "2026-12-29T18:20:00-03:00",
+  "liga": {
+    "equipos": [
+      "Argentinos Juniors",
+      "Atlético Tucumán",
+      "Banfield",
+      "Barracas Central",
+      "Belgrano",
+      "Boca Juniors",
+      "Central Córdoba",
+      "Defensa y Justicia",
+      "Deportivo Madryn",
+      "Deportivo Riestra",
+      "Estudiantes de La Plata",
+      "Gimnasia de Mendoza",
+      "Gimnasia La Plata",
+      "Godoy Cruz",
+      "Huracán",
+      "Independiente",
+      "Independiente Rivadavia",
+      "Instituto",
+      "Lanús",
+      "Newell's Old Boys",
+      "Platense",
+      "Racing",
+      "River Plate",
+      "Rosario Central",
+      "San Lorenzo",
+      "Sarmiento",
+      "Talleres",
+      "Tigre",
+      "Unión",
+      "Vélez Sarsfield"
+    ],
+    "partidos": [
+      [1, "Argentinos Juniors", "Gimnasia de Mendoza", null, null, "programado"],
+      [1, "Racing", "Godoy Cruz", null, null, "programado"],
+      [1, "River Plate", "Gimnasia La Plata", null, null, "programado"],
+      [1, "Unión", "Belgrano", null, null, "programado"],
+      [1, "Lanús", "San Lorenzo", null, null, "programado"],
+      [1, "Newell's Old Boys", "Barracas Central", null, null, "programado"],
+      [1, "Central Córdoba", "Defensa y Justicia", null, null, "programado"],
+      [1, "Independiente Rivadavia", "Platense", null, null, "programado"],
+      [1, "Deportivo Madryn", "Independiente", null, null, "programado"],
+      [1, "Estudiantes de La Plata", "Boca Juniors", null, null, "programado"],
+      [1, "Talleres", "Instituto", null, null, "programado"],
+      [1, "Huracán", "Banfield", null, null, "programado"],
+      [1, "Deportivo Riestra", "Rosario Central", null, null, "programado"],
+      [1, "Sarmiento", "Atlético Tucumán", null, null, "programado"],
+      [1, "Tigre", "Vélez Sarsfield", null, null, "programado"],
+      [2, "Defensa y Justicia", "Newell's Old Boys", null, null, "programado"],
+      [2, "Barracas Central", "Lanús", null, null, "programado"],
+      [2, "San Lorenzo", "Unión", null, null, "programado"],
+      [2, "Belgrano", "River Plate", null, null, "programado"],
+      [2, "Gimnasia La Plata", "Racing", null, null, "programado"],
+      [2, "Godoy Cruz", "Argentinos Juniors", null, null, "programado"],
+      [2, "Gimnasia de Mendoza", "Tigre", null, null, "programado"],
+      [2, "Rosario Central", "Sarmiento", null, null, "programado"],
+      [2, "Banfield", "Deportivo Riestra", null, null, "programado"],
+      [2, "Instituto", "Huracán", null, null, "programado"],
+      [2, "Boca Juniors", "Talleres", null, null, "programado"],
+      [2, "Independiente", "Estudiantes de La Plata", null, null, "programado"],
+      [2, "Platense", "Deportivo Madryn", null, null, "programado"],
+      [2, "Vélez Sarsfield", "Independiente Rivadavia", null, null, "programado"],
+      [2, "Atlético Tucumán", "Central Córdoba", null, null, "programado"],
+      [3, "Tigre", "Godoy Cruz", null, null, "programado"],
+      [3, "Argentinos Juniors", "Gimnasia La Plata", null, null, "programado"],
+      [3, "Racing", "Belgrano", null, null, "programado"],
+      [3, "Boca Juniors", "San Lorenzo", null, null, "programado"],
+      [3, "Unión", "Barracas Central", null, null, "programado"],
+      [3, "Lanús", "Defensa y Justicia", null, null, "programado"],
+      [3, "Newell's Old Boys", "Central Córdoba", null, null, "programado"],
+      [3, "Deportivo Madryn", "Vélez Sarsfield", null, null, "programado"],
+      [3, "Estudiantes de La Plata", "Platense", null, null, "programado"],
+      [3, "Talleres", "Independiente", null, null, "programado"],
+      [3, "Huracán", "River Plate", null, null, "programado"],
+      [3, "Deportivo Riestra", "Instituto", null, null, "programado"],
+      [3, "Sarmiento", "Banfield", null, null, "programado"],
+      [3, "Rosario Central", "Atlético Tucumán", null, null, "programado"],
+      [3, "Gimnasia de Mendoza", "Independiente Rivadavia", null, null, "programado"],
+      [4, "Central Córdoba", "Lanús", null, null, "programado"],
+      [4, "Defensa y Justicia", "Unión", null, null, "programado"],
+      [4, "Barracas Central", "Boca Juniors", null, null, "programado"],
+      [4, "San Lorenzo", "Racing", null, null, "programado"],
+      [4, "Belgrano", "Argentinos Juniors", null, null, "programado"],
+      [4, "Gimnasia La Plata", "Tigre", null, null, "programado"],
+      [4, "Godoy Cruz", "Gimnasia de Mendoza", null, null, "programado"],
+      [4, "Banfield", "Atlético Tucumán", null, null, "programado"],
+      [4, "Instituto", "Sarmiento", null, null, "programado"],
+      [4, "River Plate", "Deportivo Riestra", null, null, "programado"],
+      [4, "Independiente", "Huracán", null, null, "programado"],
+      [4, "Platense", "Talleres", null, null, "programado"],
+      [4, "Vélez Sarsfield", "Estudiantes de La Plata", null, null, "programado"],
+      [4, "Independiente Rivadavia", "Deportivo Madryn", null, null, "programado"],
+      [4, "Newell's Old Boys", "Rosario Central", null, null, "programado"],
+      [5, "Gimnasia de Mendoza", "Gimnasia La Plata", null, null, "programado"],
+      [5, "Tigre", "Belgrano", null, null, "programado"],
+      [5, "Argentinos Juniors", "San Lorenzo", null, null, "programado"],
+      [5, "Racing", "Barracas Central", null, null, "programado"],
+      [5, "River Plate", "Defensa y Justicia", null, null, "programado"],
+      [5, "Unión", "Central Córdoba", null, null, "programado"],
+      [5, "Lanús", "Newell's Old Boys", null, null, "programado"],
+      [5, "Estudiantes de La Plata", "Independiente Rivadavia", null, null, "programado"],
+      [5, "Talleres", "Vélez Sarsfield", null, null, "programado"],
+      [5, "Huracán", "Platense", null, null, "programado"],
+      [5, "Deportivo Riestra", "Independiente", null, null, "programado"],
+      [5, "Sarmiento", "Boca Juniors", null, null, "programado"],
+      [5, "Atlético Tucumán", "Instituto", null, null, "programado"],
+      [5, "Rosario Central", "Banfield", null, null, "programado"],
+      [5, "Godoy Cruz", "Deportivo Madryn", null, null, "programado"],
+      [6, "Newell's Old Boys", "Unión", null, null, "programado"],
+      [6, "Central Córdoba", "River Plate", null, null, "programado"],
+      [6, "Defensa y Justicia", "Racing", null, null, "programado"],
+      [6, "Barracas Central", "Argentinos Juniors", null, null, "programado"],
+      [6, "San Lorenzo", "Tigre", null, null, "programado"],
+      [6, "Belgrano", "Gimnasia de Mendoza", null, null, "programado"],
+      [6, "Gimnasia La Plata", "Godoy Cruz", null, null, "programado"],
+      [6, "Instituto", "Rosario Central", null, null, "programado"],
+      [6, "Boca Juniors", "Atlético Tucumán", null, null, "programado"],
+      [6, "Independiente", "Sarmiento", null, null, "programado"],
+      [6, "Platense", "Deportivo Riestra", null, null, "programado"],
+      [6, "Vélez Sarsfield", "Huracán", null, null, "programado"],
+      [6, "Independiente Rivadavia", "Talleres", null, null, "programado"],
+      [6, "Deportivo Madryn", "Estudiantes de La Plata", null, null, "programado"],
+      [6, "Lanús", "Banfield", null, null, "programado"],
+      [7, "Godoy Cruz", "Belgrano", null, null, "programado"],
+      [7, "Gimnasia de Mendoza", "San Lorenzo", null, null, "programado"],
+      [7, "Tigre", "Barracas Central", null, null, "programado"],
+      [7, "Argentinos Juniors", "Defensa y Justicia", null, null, "programado"],
+      [7, "Racing", "Central Córdoba", null, null, "programado"],
+      [7, "Boca Juniors", "Newell's Old Boys", null, null, "programado"],
+      [7, "Unión", "Lanús", null, null, "programado"],
+      [7, "Talleres", "Deportivo Madryn", null, null, "programado"],
+      [7, "Huracán", "Independiente Rivadavia", null, null, "programado"],
+      [7, "Deportivo Riestra", "Vélez Sarsfield", null, null, "programado"],
+      [7, "Sarmiento", "Platense", null, null, "programado"],
+      [7, "Atlético Tucumán", "Independiente", null, null, "programado"],
+      [7, "Rosario Central", "River Plate", null, null, "programado"],
+      [7, "Banfield", "Instituto", null, null, "programado"],
+      [7, "Gimnasia La Plata", "Estudiantes de La Plata", null, null, "programado"],
+      [8, "Lanús", "Boca Juniors", null, null, "programado"],
+      [8, "Newell's Old Boys", "Racing", null, null, "programado"],
+      [8, "Central Córdoba", "Argentinos Juniors", null, null, "programado"],
+      [8, "Defensa y Justicia", "Tigre", null, null, "programado"],
+      [8, "Barracas Central", "Gimnasia de Mendoza", null, null, "programado"],
+      [8, "San Lorenzo", "Godoy Cruz", null, null, "programado"],
+      [8, "Belgrano", "Gimnasia La Plata", null, null, "programado"],
+      [8, "River Plate", "Banfield", null, null, "programado"],
+      [8, "Independiente", "Rosario Central", null, null, "programado"],
+      [8, "Platense", "Atlético Tucumán", null, null, "programado"],
+      [8, "Vélez Sarsfield", "Sarmiento", null, null, "programado"],
+      [8, "Independiente Rivadavia", "Deportivo Riestra", null, null, "programado"],
+      [8, "Deportivo Madryn", "Huracán", null, null, "programado"],
+      [8, "Estudiantes de La Plata", "Talleres", null, null, "programado"],
+      [8, "Unión", "Instituto", null, null, "programado"],
+      [9, "Gimnasia La Plata", "San Lorenzo", null, null, "programado"],
+      [9, "Godoy Cruz", "Barracas Central", null, null, "programado"],
+      [9, "Gimnasia de Mendoza", "Defensa y Justicia", null, null, "programado"],
+      [9, "Tigre", "Central Córdoba", null, null, "programado"],
+      [9, "Argentinos Juniors", "Newell's Old Boys", null, null, "programado"],
+      [9, "Racing", "Lanús", null, null, "programado"],
+      [9, "River Plate", "Unión", null, null, "programado"],
+      [9, "Huracán", "Estudiantes de La Plata", null, null, "programado"],
+      [9, "Deportivo Riestra", "Deportivo Madryn", null, null, "programado"],
+      [9, "Sarmiento", "Independiente Rivadavia", null, null, "programado"],
+      [9, "Atlético Tucumán", "Vélez Sarsfield", null, null, "programado"],
+      [9, "Rosario Central", "Platense", null, null, "programado"],
+      [9, "Banfield", "Independiente", null, null, "programado"],
+      [9, "Instituto", "Boca Juniors", null, null, "programado"],
+      [9, "Belgrano", "Talleres", null, null, "programado"],
+      [10, "Unión", "Racing", null, null, "programado"],
+      [10, "Lanús", "Argentinos Juniors", null, null, "programado"],
+      [10, "Newell's Old Boys", "Tigre", null, null, "programado"],
+      [10, "Central Córdoba", "Gimnasia de Mendoza", null, null, "programado"],
+      [10, "Defensa y Justicia", "Godoy Cruz", null, null, "programado"],
+      [10, "Barracas Central", "Gimnasia La Plata", null, null, "programado"],
+      [10, "San Lorenzo", "Belgrano", null, null, "programado"],
+      [10, "Independiente", "Instituto", null, null, "programado"],
+      [10, "Platense", "Banfield", null, null, "programado"],
+      [10, "Vélez Sarsfield", "Rosario Central", null, null, "programado"],
+      [10, "Independiente Rivadavia", "Atlético Tucumán", null, null, "programado"],
+      [10, "Deportivo Madryn", "Sarmiento", null, null, "programado"],
+      [10, "Estudiantes de La Plata", "Deportivo Riestra", null, null, "programado"],
+      [10, "Talleres", "Huracán", null, null, "programado"],
+      [10, "Boca Juniors", "River Plate", null, null, "programado"],
+      [11, "Belgrano", "Barracas Central", null, null, "programado"],
+      [11, "Gimnasia La Plata", "Defensa y Justicia", null, null, "programado"],
+      [11, "Godoy Cruz", "Central Córdoba", null, null, "programado"],
+      [11, "Gimnasia de Mendoza", "Newell's Old Boys", null, null, "programado"],
+      [11, "Tigre", "Lanús", null, null, "programado"],
+      [11, "Argentinos Juniors", "Unión", null, null, "programado"],
+      [11, "Racing", "River Plate", null, null, "programado"],
+      [11, "Deportivo Riestra", "Talleres", null, null, "programado"],
+      [11, "Sarmiento", "Estudiantes de La Plata", null, null, "programado"],
+      [11, "Atlético Tucumán", "Deportivo Madryn", null, null, "programado"],
+      [11, "Rosario Central", "Independiente Rivadavia", null, null, "programado"],
+      [11, "Banfield", "Vélez Sarsfield", null, null, "programado"],
+      [11, "Instituto", "Platense", null, null, "programado"],
+      [11, "Boca Juniors", "Independiente", null, null, "programado"],
+      [11, "San Lorenzo", "Huracán", null, null, "programado"],
+      [12, "River Plate", "Argentinos Juniors", null, null, "programado"],
+      [12, "Unión", "Tigre", null, null, "programado"],
+      [12, "Lanús", "Gimnasia de Mendoza", null, null, "programado"],
+      [12, "Newell's Old Boys", "Godoy Cruz", null, null, "programado"],
+      [12, "Central Córdoba", "Gimnasia La Plata", null, null, "programado"],
+      [12, "Defensa y Justicia", "Belgrano", null, null, "programado"],
+      [12, "Barracas Central", "San Lorenzo", null, null, "programado"],
+      [12, "Platense", "Boca Juniors", null, null, "programado"],
+      [12, "Vélez Sarsfield", "Instituto", null, null, "programado"],
+      [12, "Independiente Rivadavia", "Banfield", null, null, "programado"],
+      [12, "Deportivo Madryn", "Rosario Central", null, null, "programado"],
+      [12, "Estudiantes de La Plata", "Atlético Tucumán", null, null, "programado"],
+      [12, "Talleres", "Sarmiento", null, null, "programado"],
+      [12, "Huracán", "Deportivo Riestra", null, null, "programado"],
+      [12, "Racing", "Independiente", null, null, "programado"],
+      [13, "San Lorenzo", "Defensa y Justicia", null, null, "programado"],
+      [13, "Belgrano", "Central Córdoba", null, null, "programado"],
+      [13, "Gimnasia La Plata", "Newell's Old Boys", null, null, "programado"],
+      [13, "Godoy Cruz", "Lanús", null, null, "programado"],
+      [13, "Gimnasia de Mendoza", "Unión", null, null, "programado"],
+      [13, "Tigre", "River Plate", null, null, "programado"],
+      [13, "Argentinos Juniors", "Racing", null, null, "programado"],
+      [13, "Sarmiento", "Huracán", null, null, "programado"],
+      [13, "Atlético Tucumán", "Talleres", null, null, "programado"],
+      [13, "Rosario Central", "Estudiantes de La Plata", null, null, "programado"],
+      [13, "Banfield", "Deportivo Madryn", null, null, "programado"],
+      [13, "Instituto", "Independiente Rivadavia", null, null, "programado"],
+      [13, "Boca Juniors", "Vélez Sarsfield", null, null, "programado"],
+      [13, "Independiente", "Platense", null, null, "programado"],
+      [13, "Barracas Central", "Deportivo Riestra", null, null, "programado"],
+      [14, "Racing", "Tigre", null, null, "programado"],
+      [14, "River Plate", "Gimnasia de Mendoza", null, null, "programado"],
+      [14, "Unión", "Godoy Cruz", null, null, "programado"],
+      [14, "Lanús", "Gimnasia La Plata", null, null, "programado"],
+      [14, "Newell's Old Boys", "Belgrano", null, null, "programado"],
+      [14, "Central Córdoba", "San Lorenzo", null, null, "programado"],
+      [14, "Defensa y Justicia", "Barracas Central", null, null, "programado"],
+      [14, "Vélez Sarsfield", "Independiente", null, null, "programado"],
+      [14, "Independiente Rivadavia", "Boca Juniors", null, null, "programado"],
+      [14, "Deportivo Madryn", "Instituto", null, null, "programado"],
+      [14, "Estudiantes de La Plata", "Banfield", null, null, "programado"],
+      [14, "Talleres", "Rosario Central", null, null, "programado"],
+      [14, "Huracán", "Atlético Tucumán", null, null, "programado"],
+      [14, "Deportivo Riestra", "Sarmiento", null, null, "programado"],
+      [14, "Argentinos Juniors", "Platense", null, null, "programado"],
+      [15, "Barracas Central", "Central Córdoba", null, null, "programado"],
+      [15, "San Lorenzo", "Newell's Old Boys", null, null, "programado"],
+      [15, "Talleres", "Lanús", null, null, "programado"],
+      [15, "Gimnasia La Plata", "Unión", null, null, "programado"],
+      [15, "Godoy Cruz", "River Plate", null, null, "programado"],
+      [15, "Gimnasia de Mendoza", "Racing", null, null, "programado"],
+      [15, "Tigre", "Argentinos Juniors", null, null, "programado"],
+      [15, "Atlético Tucumán", "Deportivo Riestra", null, null, "programado"],
+      [15, "Rosario Central", "Huracán", null, null, "programado"],
+      [15, "Banfield", "Belgrano", null, null, "programado"],
+      [15, "Instituto", "Estudiantes de La Plata", null, null, "programado"],
+      [15, "Boca Juniors", "Deportivo Madryn", null, null, "programado"],
+      [15, "Independiente", "Independiente Rivadavia", null, null, "programado"],
+      [15, "Platense", "Vélez Sarsfield", null, null, "programado"],
+      [15, "Sarmiento", "Defensa y Justicia", null, null, "programado"],
+      [16, "Independiente Rivadavia", "Argentinos Juniors", null, null, "programado"],
+      [16, "Deportivo Madryn", "Racing", null, null, "programado"],
+      [16, "Estudiantes de La Plata", "River Plate", null, null, "programado"],
+      [16, "Talleres", "Unión", null, null, "programado"],
+      [16, "Huracán", "Lanús", null, null, "programado"],
+      [16, "Deportivo Riestra", "Newell's Old Boys", null, null, "programado"],
+      [16, "Sarmiento", "Central Córdoba", null, null, "programado"],
+      [16, "Platense", "Gimnasia de Mendoza", null, null, "programado"],
+      [16, "Independiente", "Godoy Cruz", null, null, "programado"],
+      [16, "Boca Juniors", "Gimnasia La Plata", null, null, "programado"],
+      [16, "Instituto", "Belgrano", null, null, "programado"],
+      [16, "Banfield", "San Lorenzo", null, null, "programado"],
+      [16, "Rosario Central", "Barracas Central", null, null, "programado"],
+      [16, "Atlético Tucumán", "Defensa y Justicia", null, null, "programado"],
+      [16, "Vélez Sarsfield", "Tigre", null, null, "programado"],
+      [17, "Newell's Old Boys", "Sarmiento", null, null, "programado"],
+      [17, "Lanús", "Deportivo Riestra", null, null, "programado"],
+      [17, "Unión", "Huracán", null, null, "programado"],
+      [17, "River Plate", "Talleres", null, null, "programado"],
+      [17, "Racing", "Estudiantes de La Plata", null, null, "programado"],
+      [17, "Argentinos Juniors", "Deportivo Madryn", null, null, "programado"],
+      [17, "Tigre", "Independiente Rivadavia", null, null, "programado"],
+      [17, "Defensa y Justicia", "Rosario Central", null, null, "programado"],
+      [17, "Barracas Central", "Banfield", null, null, "programado"],
+      [17, "San Lorenzo", "Instituto", null, null, "programado"],
+      [17, "Belgrano", "Boca Juniors", null, null, "programado"],
+      [17, "Gimnasia La Plata", "Independiente", null, null, "programado"],
+      [17, "Godoy Cruz", "Platense", null, null, "programado"],
+      [17, "Gimnasia de Mendoza", "Vélez Sarsfield", null, null, "programado"],
+      [17, "Central Córdoba", "Atlético Tucumán", null, null, "programado"],
+      [18, "Deportivo Madryn", "Tigre", null, null, "programado"],
+      [18, "Estudiantes de La Plata", "Argentinos Juniors", null, null, "programado"],
+      [18, "Talleres", "Racing", null, null, "programado"],
+      [18, "Huracán", "Boca Juniors", null, null, "programado"],
+      [18, "Deportivo Riestra", "Unión", null, null, "programado"],
+      [18, "Sarmiento", "Lanús", null, null, "programado"],
+      [18, "Atlético Tucumán", "Newell's Old Boys", null, null, "programado"],
+      [18, "Vélez Sarsfield", "Godoy Cruz", null, null, "programado"],
+      [18, "Platense", "Gimnasia La Plata", null, null, "programado"],
+      [18, "Independiente", "Belgrano", null, null, "programado"],
+      [18, "River Plate", "San Lorenzo", null, null, "programado"],
+      [18, "Instituto", "Barracas Central", null, null, "programado"],
+      [18, "Banfield", "Defensa y Justicia", null, null, "programado"],
+      [18, "Central Córdoba", "Rosario Central", null, null, "programado"],
+      [18, "Independiente Rivadavia", "Gimnasia de Mendoza", null, null, "programado"],
+      [19, "Lanús", "Atlético Tucumán", null, null, "programado"],
+      [19, "Unión", "Sarmiento", null, null, "programado"],
+      [19, "Boca Juniors", "Deportivo Riestra", null, null, "programado"],
+      [19, "Racing", "Huracán", null, null, "programado"],
+      [19, "Argentinos Juniors", "Talleres", null, null, "programado"],
+      [19, "Tigre", "Estudiantes de La Plata", null, null, "programado"],
+      [19, "Gimnasia de Mendoza", "Deportivo Madryn", null, null, "programado"],
+      [19, "Central Córdoba", "Banfield", null, null, "programado"],
+      [19, "Defensa y Justicia", "Instituto", null, null, "programado"],
+      [19, "Barracas Central", "River Plate", null, null, "programado"],
+      [19, "San Lorenzo", "Independiente", null, null, "programado"],
+      [19, "Belgrano", "Platense", null, null, "programado"],
+      [19, "Gimnasia La Plata", "Vélez Sarsfield", null, null, "programado"],
+      [19, "Godoy Cruz", "Independiente Rivadavia", null, null, "programado"],
+      [19, "Rosario Central", "Newell's Old Boys", null, null, "programado"],
+      [20, "Estudiantes de La Plata", "Gimnasia de Mendoza", null, null, "programado"],
+      [20, "Talleres", "Tigre", null, null, "programado"],
+      [20, "Huracán", "Argentinos Juniors", null, null, "programado"],
+      [20, "Deportivo Riestra", "Racing", null, null, "programado"],
+      [20, "Sarmiento", "River Plate", null, null, "programado"],
+      [20, "Atlético Tucumán", "Unión", null, null, "programado"],
+      [20, "Lanús", "Rosario Central", null, null, "programado"],
+      [20, "Independiente Rivadavia", "Gimnasia La Plata", null, null, "programado"],
+      [20, "Vélez Sarsfield", "Belgrano", null, null, "programado"],
+      [20, "Platense", "San Lorenzo", null, null, "programado"],
+      [20, "Independiente", "Barracas Central", null, null, "programado"],
+      [20, "Boca Juniors", "Defensa y Justicia", null, null, "programado"],
+      [20, "Instituto", "Central Córdoba", null, null, "programado"],
+      [20, "Newell's Old Boys", "Banfield", null, null, "programado"],
+      [20, "Deportivo Madryn", "Godoy Cruz", null, null, "programado"],
+      [21, "Unión", "Rosario Central", null, null, "programado"],
+      [21, "River Plate", "Atlético Tucumán", null, null, "programado"],
+      [21, "Racing", "Sarmiento", null, null, "programado"],
+      [21, "Argentinos Juniors", "Deportivo Riestra", null, null, "programado"],
+      [21, "Tigre", "Huracán", null, null, "programado"],
+      [21, "Gimnasia de Mendoza", "Talleres", null, null, "programado"],
+      [21, "Godoy Cruz", "Estudiantes de La Plata", null, null, "programado"],
+      [21, "Newell's Old Boys", "Instituto", null, null, "programado"],
+      [21, "Central Córdoba", "Boca Juniors", null, null, "programado"],
+      [21, "Defensa y Justicia", "Independiente", null, null, "programado"],
+      [21, "Barracas Central", "Platense", null, null, "programado"],
+      [21, "San Lorenzo", "Vélez Sarsfield", null, null, "programado"],
+      [21, "Belgrano", "Independiente Rivadavia", null, null, "programado"],
+      [21, "Gimnasia La Plata", "Deportivo Madryn", null, null, "programado"],
+      [21, "Banfield", "Lanús", null, null, "programado"],
+      [22, "Talleres", "Godoy Cruz", null, null, "programado"],
+      [22, "Huracán", "Gimnasia de Mendoza", null, null, "programado"],
+      [22, "Deportivo Riestra", "Tigre", null, null, "programado"],
+      [22, "Sarmiento", "Argentinos Juniors", null, null, "programado"],
+      [22, "Atlético Tucumán", "Racing", null, null, "programado"],
+      [22, "Rosario Central", "Boca Juniors", null, null, "programado"],
+      [22, "Banfield", "Unión", null, null, "programado"],
+      [22, "Deportivo Madryn", "Belgrano", null, null, "programado"],
+      [22, "Independiente Rivadavia", "San Lorenzo", null, null, "programado"],
+      [22, "Vélez Sarsfield", "Barracas Central", null, null, "programado"],
+      [22, "Platense", "Defensa y Justicia", null, null, "programado"],
+      [22, "Independiente", "Central Córdoba", null, null, "programado"],
+      [22, "River Plate", "Newell's Old Boys", null, null, "programado"],
+      [22, "Instituto", "Lanús", null, null, "programado"],
+      [22, "Estudiantes de La Plata", "Gimnasia La Plata", null, null, "programado"],
+      [23, "Boca Juniors", "Banfield", null, null, "programado"],
+      [23, "Racing", "Rosario Central", null, null, "programado"],
+      [23, "Argentinos Juniors", "Atlético Tucumán", null, null, "programado"],
+      [23, "Tigre", "Sarmiento", null, null, "programado"],
+      [23, "Gimnasia de Mendoza", "Deportivo Riestra", null, null, "programado"],
+      [23, "Godoy Cruz", "Huracán", null, null, "programado"],
+      [23, "Gimnasia La Plata", "Talleres", null, null, "programado"],
+      [23, "Lanús", "River Plate", null, null, "programado"],
+      [23, "Newell's Old Boys", "Independiente", null, null, "programado"],
+      [23, "Central Córdoba", "Platense", null, null, "programado"],
+      [23, "Defensa y Justicia", "Vélez Sarsfield", null, null, "programado"],
+      [23, "Barracas Central", "Independiente Rivadavia", null, null, "programado"],
+      [23, "San Lorenzo", "Deportivo Madryn", null, null, "programado"],
+      [23, "Belgrano", "Estudiantes de La Plata", null, null, "programado"],
+      [23, "Instituto", "Unión", null, null, "programado"],
+      [24, "Huracán", "Gimnasia La Plata", null, null, "programado"],
+      [24, "Deportivo Riestra", "Godoy Cruz", null, null, "programado"],
+      [24, "Sarmiento", "Gimnasia de Mendoza", null, null, "programado"],
+      [24, "Atlético Tucumán", "Tigre", null, null, "programado"],
+      [24, "Rosario Central", "Argentinos Juniors", null, null, "programado"],
+      [24, "Banfield", "Racing", null, null, "programado"],
+      [24, "River Plate", "Instituto", null, null, "programado"],
+      [24, "Estudiantes de La Plata", "San Lorenzo", null, null, "programado"],
+      [24, "Deportivo Madryn", "Barracas Central", null, null, "programado"],
+      [24, "Independiente Rivadavia", "Defensa y Justicia", null, null, "programado"],
+      [24, "Vélez Sarsfield", "Central Córdoba", null, null, "programado"],
+      [24, "Platense", "Newell's Old Boys", null, null, "programado"],
+      [24, "Independiente", "Lanús", null, null, "programado"],
+      [24, "Unión", "Boca Juniors", null, null, "programado"],
+      [24, "Talleres", "Belgrano", null, null, "programado"],
+      [25, "Racing", "Instituto", null, null, "programado"],
+      [25, "Argentinos Juniors", "Banfield", null, null, "programado"],
+      [25, "Tigre", "Rosario Central", null, null, "programado"],
+      [25, "Gimnasia de Mendoza", "Atlético Tucumán", null, null, "programado"],
+      [25, "Godoy Cruz", "Sarmiento", null, null, "programado"],
+      [25, "Gimnasia La Plata", "Deportivo Riestra", null, null, "programado"],
+      [25, "Belgrano", "Huracán", null, null, "programado"],
+      [25, "Unión", "Independiente", null, null, "programado"],
+      [25, "Lanús", "Platense", null, null, "programado"],
+      [25, "Newell's Old Boys", "Vélez Sarsfield", null, null, "programado"],
+      [25, "Central Córdoba", "Independiente Rivadavia", null, null, "programado"],
+      [25, "Defensa y Justicia", "Deportivo Madryn", null, null, "programado"],
+      [25, "Barracas Central", "Estudiantes de La Plata", null, null, "programado"],
+      [25, "San Lorenzo", "Talleres", null, null, "programado"],
+      [25, "River Plate", "Boca Juniors", null, null, "programado"],
+      [26, "Deportivo Riestra", "Belgrano", null, null, "programado"],
+      [26, "Sarmiento", "Gimnasia La Plata", null, null, "programado"],
+      [26, "Atlético Tucumán", "Godoy Cruz", null, null, "programado"],
+      [26, "Rosario Central", "Gimnasia de Mendoza", null, null, "programado"],
+      [26, "Banfield", "Tigre", null, null, "programado"],
+      [26, "Instituto", "Argentinos Juniors", null, null, "programado"],
+      [26, "Boca Juniors", "Racing", null, null, "programado"],
+      [26, "Talleres", "Barracas Central", null, null, "programado"],
+      [26, "Estudiantes de La Plata", "Defensa y Justicia", null, null, "programado"],
+      [26, "Deportivo Madryn", "Central Córdoba", null, null, "programado"],
+      [26, "Independiente Rivadavia", "Newell's Old Boys", null, null, "programado"],
+      [26, "Vélez Sarsfield", "Lanús", null, null, "programado"],
+      [26, "Platense", "Unión", null, null, "programado"],
+      [26, "Independiente", "River Plate", null, null, "programado"],
+      [26, "Huracán", "San Lorenzo", null, null, "programado"],
+      [27, "Argentinos Juniors", "Boca Juniors", null, null, "programado"],
+      [27, "Tigre", "Instituto", null, null, "programado"],
+      [27, "Gimnasia de Mendoza", "Banfield", null, null, "programado"],
+      [27, "Godoy Cruz", "Rosario Central", null, null, "programado"],
+      [27, "Gimnasia La Plata", "Atlético Tucumán", null, null, "programado"],
+      [27, "Belgrano", "Sarmiento", null, null, "programado"],
+      [27, "San Lorenzo", "Deportivo Riestra", null, null, "programado"],
+      [27, "River Plate", "Platense", null, null, "programado"],
+      [27, "Unión", "Vélez Sarsfield", null, null, "programado"],
+      [27, "Lanús", "Independiente Rivadavia", null, null, "programado"],
+      [27, "Newell's Old Boys", "Deportivo Madryn", null, null, "programado"],
+      [27, "Central Córdoba", "Estudiantes de La Plata", null, null, "programado"],
+      [27, "Defensa y Justicia", "Talleres", null, null, "programado"],
+      [27, "Barracas Central", "Huracán", null, null, "programado"],
+      [27, "Independiente", "Racing", null, null, "programado"],
+      [28, "Sarmiento", "San Lorenzo", null, null, "programado"],
+      [28, "Atlético Tucumán", "Belgrano", null, null, "programado"],
+      [28, "Rosario Central", "Gimnasia La Plata", null, null, "programado"],
+      [28, "Banfield", "Godoy Cruz", null, null, "programado"],
+      [28, "Instituto", "Gimnasia de Mendoza", null, null, "programado"],
+      [28, "Boca Juniors", "Tigre", null, null, "programado"],
+      [28, "Argentinos Juniors", "Independiente", null, null, "programado"],
+      [28, "Huracán", "Defensa y Justicia", null, null, "programado"],
+      [28, "Talleres", "Central Córdoba", null, null, "programado"],
+      [28, "Estudiantes de La Plata", "Newell's Old Boys", null, null, "programado"],
+      [28, "Deportivo Madryn", "Lanús", null, null, "programado"],
+      [28, "Independiente Rivadavia", "Unión", null, null, "programado"],
+      [28, "Vélez Sarsfield", "River Plate", null, null, "programado"],
+      [28, "Racing", "Platense", null, null, "programado"],
+      [28, "Deportivo Riestra", "Barracas Central", null, null, "programado"],
+      [29, "Tigre", "Independiente", null, null, "programado"],
+      [29, "Gimnasia de Mendoza", "Boca Juniors", null, null, "programado"],
+      [29, "Godoy Cruz", "Instituto", null, null, "programado"],
+      [29, "Gimnasia La Plata", "Banfield", null, null, "programado"],
+      [29, "Belgrano", "Rosario Central", null, null, "programado"],
+      [29, "San Lorenzo", "Atlético Tucumán", null, null, "programado"],
+      [29, "Barracas Central", "Sarmiento", null, null, "programado"],
+      [29, "Racing", "Vélez Sarsfield", null, null, "programado"],
+      [29, "River Plate", "Independiente Rivadavia", null, null, "programado"],
+      [29, "Unión", "Deportivo Madryn", null, null, "programado"],
+      [29, "Lanús", "Estudiantes de La Plata", null, null, "programado"],
+      [29, "Newell's Old Boys", "Talleres", null, null, "programado"],
+      [29, "Central Córdoba", "Huracán", null, null, "programado"],
+      [29, "Defensa y Justicia", "Deportivo Riestra", null, null, "programado"],
+      [29, "Platense", "Argentinos Juniors", null, null, "programado"],
+      [30, "Atlético Tucumán", "Barracas Central", null, null, "programado"],
+      [30, "Rosario Central", "San Lorenzo", null, null, "programado"],
+      [30, "Banfield", "Talleres", null, null, "programado"],
+      [30, "Instituto", "Gimnasia La Plata", null, null, "programado"],
+      [30, "Boca Juniors", "Godoy Cruz", null, null, "programado"],
+      [30, "Independiente", "Gimnasia de Mendoza", null, null, "programado"],
+      [30, "Platense", "Tigre", null, null, "programado"],
+      [30, "Deportivo Riestra", "Central Córdoba", null, null, "programado"],
+      [30, "Huracán", "Newell's Old Boys", null, null, "programado"],
+      [30, "Belgrano", "Lanús", null, null, "programado"],
+      [30, "Estudiantes de La Plata", "Unión", null, null, "programado"],
+      [30, "Deportivo Madryn", "River Plate", null, null, "programado"],
+      [30, "Independiente Rivadavia", "Racing", null, null, "programado"],
+      [30, "Vélez Sarsfield", "Argentinos Juniors", null, null, "programado"],
+      [30, "Defensa y Justicia", "Sarmiento", null, null, "programado"]
+    ],
+    "desempate": "goles",
+    "plazas": {
+      "libertadores": 3,
+      "sudamericana": 6,
+      "directos": []
+    }
+  },
+  "copas": {},
+  "simulador": {
+    "version": 1,
+    "anio": 2027,
+    "fechas": [
+      "2027-01-24",
+      "2027-01-31",
+      "2027-02-07",
+      "2027-02-14",
+      "2027-02-21",
+      "2027-02-28",
+      "2027-03-07",
+      "2027-03-14",
+      "2027-03-21",
+      "2027-04-04",
+      "2027-04-11",
+      "2027-04-18",
+      "2027-04-25",
+      "2027-05-02",
+      "2027-05-09",
+      "2027-07-04",
+      "2027-07-11",
+      "2027-07-18",
+      "2027-07-25",
+      "2027-08-01",
+      "2027-08-15",
+      "2027-08-22",
+      "2027-08-29",
+      "2027-09-05",
+      "2027-09-12",
+      "2027-09-19",
+      "2027-10-10",
+      "2027-10-17",
+      "2027-10-31",
+      "2027-11-07"
+    ],
+    "base": {
+      "Argentinos Juniors": [
+        57,
+        60
+      ],
+      "Atlético Tucumán": [
+        34,
+        32
+      ],
+      "Banfield": [
+        35,
+        33
+      ],
+      "Barracas Central": [
+        49,
+        47
+      ],
+      "Belgrano": [
+        37,
+        49
+      ],
+      "Boca Juniors": [
+        62,
+        63
+      ],
+      "Central Córdoba": [
+        42,
+        27
+      ],
+      "Defensa y Justicia": [
+        38,
+        47
+      ],
+      "Deportivo Madryn": [
+        null,
+        null
+      ],
+      "Deportivo Riestra": [
+        52,
+        23
+      ],
+      "Estudiantes de La Plata": [
+        42,
+        47
+      ],
+      "Gimnasia de Mendoza": [
+        null,
+        41
+      ],
+      "Gimnasia La Plata": [
+        38,
+        57
+      ],
+      "Godoy Cruz": [
+        null,
+        null
+      ],
+      "Huracán": [
+        47,
+        44
+      ],
+      "Independiente": [
+        47,
+        47
+      ],
+      "Independiente Rivadavia": [
+        43,
+        57
+      ],
+      "Instituto": [
+        34,
+        55
+      ],
+      "Lanús": [
+        50,
+        50
+      ],
+      "Newell's Old Boys": [
+        33,
+        38
+      ],
+      "Platense": [
+        35,
+        36
+      ],
+      "Racing": [
+        53,
+        36
+      ],
+      "River Plate": [
+        53,
+        55
+      ],
+      "Rosario Central": [
+        66,
+        62
+      ],
+      "San Lorenzo": [
+        51,
+        41
+      ],
+      "Sarmiento": [
+        35,
+        40
+      ],
+      "Talleres": [
+        34,
+        39
+      ],
+      "Tigre": [
+        49,
+        39
+      ],
+      "Unión": [
+        39,
+        42
+      ],
+      "Vélez Sarsfield": [
+        40,
+        56
+      ]
+    },
+    "argentina": [
+      [
+        "San Lorenzo",
+        "Kimberley de Mar del Plata"
+      ],
+      [
+        "Instituto",
+        "Deportivo Morón"
+      ],
+      [
+        "Vélez Sarsfield",
+        "San Martín de Formosa"
+      ],
+      [
+        "Rosario Central",
+        "Douglas Haig"
+      ],
+      [
+        "Lanús",
+        "Olimpo"
+      ],
+      [
+        "Defensa y Justicia",
+        "Colón"
+      ],
+      [
+        "Deportivo Riestra",
+        "Gimnasia de Jujuy"
+      ],
+      [
+        "Platense",
+        "Berazategui"
+      ],
+      [
+        "Racing",
+        "Cipolletti"
+      ],
+      [
+        "Gimnasia de Mendoza",
+        "Ferrocarril Midland"
+      ],
+      [
+        "Sarmiento",
+        "Deportivo Maipú"
+      ],
+      [
+        "Gimnasia La Plata",
+        "Excursionistas"
+      ],
+      [
+        "Belgrano",
+        "Sacachispas"
+      ],
+      [
+        "Unión",
+        "Temperley"
+      ],
+      [
+        "Central Córdoba",
+        "Deportivo Camioneros"
+      ],
+      [
+        "River Plate",
+        "Sol de América (Formosa)"
+      ],
+      [
+        "Boca Juniors",
+        "Atenas de Río Cuarto"
+      ],
+      [
+        "Atlético Tucumán",
+        "Ciudad de Bolívar"
+      ],
+      [
+        "Godoy Cruz",
+        "Colegiales"
+      ],
+      [
+        "Talleres",
+        "Luján"
+      ],
+      [
+        "Estudiantes de La Plata",
+        "Arsenal"
+      ],
+      [
+        "Aldosivi",
+        "Almirante Brown"
+      ],
+      [
+        "Independiente Rivadavia",
+        "Tristán Suárez"
+      ],
+      [
+        "Independiente",
+        "Defensores de Villa Ramallo"
+      ],
+      [
+        "Argentinos Juniors",
+        "Sportivo Italiano"
+      ],
+      [
+        "Barracas Central",
+        "Atlanta"
+      ],
+      [
+        "Deportivo Madryn",
+        "Gimnasia y Tiro de Salta"
+      ],
+      [
+        "Banfield",
+        "Talleres de Remedios de Escalada"
+      ],
+      [
+        "Newell's Old Boys",
+        "Cañuelas"
+      ],
+      [
+        "Tigre",
+        "Alvarado"
+      ],
+      [
+        "Estudiantes de Río Cuarto",
+        "Ferro"
+      ],
+      [
+        "Huracán",
+        "Gimnasia de Chivilcoy"
+      ]
+    ],
+    "super": [
+      [
+        "Boca Juniors",
+        "River Plate"
+      ],
+      [
+        "River Plate",
+        "Boca Juniors"
+      ]
+    ],
+    "f1": [
+      [
+        "Real Potosí",
+        "Melgar"
+      ],
+      [
+        "Deportivo La Guaira",
+        "Nacional"
+      ],
+      [
+        "Recoleta",
+        "Universidad Católica (Ecuador)"
+      ]
+    ],
+    "f2": [
+      [
+        "Coquimbo Unido",
+        "América de Cali"
+      ],
+      [
+        0,
+        "Athletico Paranaense"
+      ],
+      [
+        1,
+        "Deportivo Táchira"
+      ],
+      [
+        "Aucas",
+        "Montevideo City Torque"
+      ],
+      [
+        2,
+        "Libertad"
+      ],
+      [
+        "Independiente Rivadavia",
+        "The Strongest"
+      ],
+      [
+        "Sport Huancayo",
+        "Atlético Nacional"
+      ],
+      [
+        "Everton",
+        "Santos"
+      ]
+    ],
+    "primera": [
+      [
+        "Nacional Potosí",
+        "Aurora"
+      ],
+      [
+        "Guabirá",
+        "Oriente Petrolero"
+      ],
+      [
+        "Universidad Católica",
+        "Deportes La Serena"
+      ],
+      [
+        "Ñublense",
+        "Deportes Limache"
+      ],
+      [
+        "Independiente Medellín",
+        "Once Caldas"
+      ],
+      [
+        "Deportivo Cali",
+        "Atlético Bucaramanga"
+      ],
+      [
+        "Libertad (ECU)",
+        "Liga de Quito"
+      ],
+      [
+        "Guayaquil City",
+        "Barcelona SC"
+      ],
+      [
+        "Guaraní",
+        "Cerro Porteño"
+      ],
+      [
+        "Sportivo Ameliano",
+        "Sportivo Trinidense"
+      ],
+      [
+        "Cienciano",
+        "Sporting Cristal"
+      ],
+      [
+        "Cusco FC",
+        "Deportivo Garcilaso"
+      ],
+      [
+        "Montevideo Wanderers",
+        "Deportivo Maldonado"
+      ],
+      [
+        "Albion",
+        "Racing de Montevideo"
+      ],
+      [
+        "UCV FC",
+        "Portuguesa"
+      ],
+      [
+        "Estudiantes de Mérida",
+        "Academia Puerto Cabello"
+      ]
+    ],
+    "lib": [
+      "Palmeiras",
+      "Flamengo",
+      "Boca Juniors",
+      "River Plate",
+      "Peñarol",
+      "Fluminense",
+      "Independiente del Valle",
+      "Olimpia",
+      "Grêmio",
+      "Bolívar",
+      "Cruzeiro",
+      "Colo Colo",
+      "Universitario",
+      "Junior",
+      "Rosario Central",
+      "Alianza Lima",
+      "Universidad de Chile",
+      "Independiente Santa Fe",
+      "Argentinos Juniors",
+      "Always Ready",
+      "Platense",
+      "Bahía",
+      "Carabobo",
+      "Liverpool (URU)",
+      "Nacional (P)",
+      "Macará",
+      "Metropolitanos",
+      "Belgrano"
+    ],
+    "sud": [
+      "Vélez Sarsfield",
+      "Gimnasia La Plata",
+      "Lanús",
+      "Estudiantes de La Plata",
+      "Instituto",
+      "Barracas Central",
+      "RB Bragantino",
+      "Vasco da Gama",
+      "Atlético Mineiro",
+      "São Paulo",
+      "Corinthians",
+      "Coritiba"
+    ],
+    "clubes": {
+      "Real Potosí": [
+        "BOL",
+        206
+      ],
+      "Melgar": [
+        "PER",
+        57
+      ],
+      "Deportivo La Guaira": [
+        "VEN",
+        90
+      ],
+      "Nacional": [
+        "URU",
+        10
+      ],
+      "Recoleta": [
+        "PAR",
+        116
+      ],
+      "Universidad Católica (Ecuador)": [
+        "ECU",
+        65
+      ],
+      "Coquimbo Unido": [
+        "CHI",
+        61
+      ],
+      "América de Cali": [
+        "COL",
+        33
+      ],
+      "Athletico Paranaense": [
+        "BRA",
+        19
+      ],
+      "Deportivo Táchira": [
+        "VEN",
+        56
+      ],
+      "Aucas": [
+        "ECU",
+        114
+      ],
+      "Montevideo City Torque": [
+        "URU",
+        59
+      ],
+      "Libertad": [
+        "PAR",
+        23
+      ],
+      "Independiente Rivadavia": [
+        "ARG",
+        69
+      ],
+      "The Strongest": [
+        "BOL",
+        46
+      ],
+      "Sport Huancayo": [
+        "PER",
+        161
+      ],
+      "Atlético Nacional": [
+        "COL",
+        30
+      ],
+      "Everton": [
+        "CHI",
+        128
+      ],
+      "Santos": [
+        "BRA",
+        24
+      ],
+      "Nacional Potosí": [
+        "BOL",
+        101
+      ],
+      "Aurora": [
+        "BOL",
+        216
+      ],
+      "Guabirá": [
+        "BOL",
+        177
+      ],
+      "Oriente Petrolero": [
+        "BOL",
+        98
+      ],
+      "Universidad Católica": [
+        "CHI",
+        31
+      ],
+      "Deportes La Serena": [
+        "CHI",
+        null
+      ],
+      "Ñublense": [
+        "CHI",
+        112
+      ],
+      "Deportes Limache": [
+        "CHI",
+        null
+      ],
+      "Independiente Medellín": [
+        "COL",
+        43
+      ],
+      "Once Caldas": [
+        "COL",
+        60
+      ],
+      "Deportivo Cali": [
+        "COL",
+        55
+      ],
+      "Atlético Bucaramanga": [
+        "COL",
+        95
+      ],
+      "Libertad (ECU)": [
+        "ECU",
+        255
+      ],
+      "Liga de Quito": [
+        "ECU",
+        9
+      ],
+      "Guayaquil City": [
+        "ECU",
+        265
+      ],
+      "Barcelona SC": [
+        "ECU",
+        28
+      ],
+      "Guaraní": [
+        "PAR",
+        49
+      ],
+      "Cerro Porteño": [
+        "PAR",
+        17
+      ],
+      "Sportivo Ameliano": [
+        "PAR",
+        111
+      ],
+      "Sportivo Trinidense": [
+        "PAR",
+        165
+      ],
+      "Cienciano": [
+        "PER",
+        58
+      ],
+      "Sporting Cristal": [
+        "PER",
+        34
+      ],
+      "Cusco FC": [
+        "PER",
+        124
+      ],
+      "Deportivo Garcilaso": [
+        "PER",
+        142
+      ],
+      "Montevideo Wanderers": [
+        "URU",
+        110
+      ],
+      "Deportivo Maldonado": [
+        "URU",
+        246
+      ],
+      "Albion": [
+        "URU",
+        null
+      ],
+      "Racing de Montevideo": [
+        "URU",
+        93
+      ],
+      "UCV FC": [
+        "VEN",
+        88
+      ],
+      "Portuguesa": [
+        "VEN",
+        129
+      ],
+      "Estudiantes de Mérida": [
+        "VEN",
+        115
+      ],
+      "Academia Puerto Cabello": [
+        "VEN",
+        92
+      ],
+      "Palmeiras": [
+        "BRA",
+        1
+      ],
+      "Flamengo": [
+        "BRA",
+        2
+      ],
+      "Boca Juniors": [
+        "ARG",
+        3
+      ],
+      "River Plate": [
+        "ARG",
+        4
+      ],
+      "Peñarol": [
+        "URU",
+        6
+      ],
+      "Fluminense": [
+        "BRA",
+        8
+      ],
+      "Independiente del Valle": [
+        "ECU",
+        13
+      ],
+      "Olimpia": [
+        "PAR",
+        14
+      ],
+      "Grêmio": [
+        "BRA",
+        18
+      ],
+      "Bolívar": [
+        "BOL",
+        21
+      ],
+      "Cruzeiro": [
+        "BRA",
+        25
+      ],
+      "Colo Colo": [
+        "CHI",
+        26
+      ],
+      "Universitario": [
+        "PER",
+        32
+      ],
+      "Junior": [
+        "COL",
+        36
+      ],
+      "Rosario Central": [
+        "ARG",
+        40
+      ],
+      "Alianza Lima": [
+        "PER",
+        41
+      ],
+      "Universidad de Chile": [
+        "CHI",
+        42
+      ],
+      "Independiente Santa Fe": [
+        "COL",
+        45
+      ],
+      "Argentinos Juniors": [
+        "ARG",
+        54
+      ],
+      "Always Ready": [
+        "BOL",
+        62
+      ],
+      "Platense": [
+        "ARG",
+        66
+      ],
+      "Bahía": [
+        "BRA",
+        67
+      ],
+      "Carabobo": [
+        "VEN",
+        89
+      ],
+      "Liverpool (URU)": [
+        "URU",
+        94
+      ],
+      "Nacional (P)": [
+        "PAR",
+        102
+      ],
+      "Macará": [
+        "ECU",
+        104
+      ],
+      "Metropolitanos": [
+        "VEN",
+        106
+      ],
+      "Belgrano": [
+        "ARG",
+        118
+      ],
+      "Vélez Sarsfield": [
+        "ARG",
+        29
+      ],
+      "Gimnasia La Plata": [
+        "ARG",
+        150
+      ],
+      "Lanús": [
+        "ARG",
+        22
+      ],
+      "Estudiantes de La Plata": [
+        "ARG",
+        11
+      ],
+      "Instituto": [
+        "ARG",
+        null
+      ],
+      "Barracas Central": [
+        "ARG",
+        158
+      ],
+      "RB Bragantino": [
+        "BRA",
+        39
+      ],
+      "Vasco da Gama": [
+        "BRA",
+        44
+      ],
+      "Atlético Mineiro": [
+        "BRA",
+        5
+      ],
+      "São Paulo": [
+        "BRA",
+        7
+      ],
+      "Corinthians": [
+        "BRA",
+        15
+      ],
+      "Coritiba": [
+        "BRA",
+        198
+      ]
+    },
+    "resultados": {}
+  }
+}
