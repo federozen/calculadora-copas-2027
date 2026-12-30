@@ -67,7 +67,46 @@ ID = {
     "9744": "Independiente Rivadavia",
     "9785": "Atlético Tucumán",
 }
+# Los otros 34 participantes de Copa Argentina también están verificados por ID.
+ID_COPA = {
+    "10046": "Cañuelas",
+    "10051": "Sacachispas",
+    "10054": "Excursionistas",
+    "10109": "Ferrocarril Midland",
+    "10146": "Atlanta",
+    "10149": "Colegiales",
+    "10154": "Deportivo Morón",
+    "10161": "Talleres de Remedios de Escalada",
+    "10162": "Temperley",
+    "10163": "Tristán Suárez",
+    "10743": "Gimnasia y Tiro de Salta",
+    "11927": "Cipolletti",
+    "11942": "Douglas Haig",
+    "11978": "Deportivo Maipú",
+    "131651": "Gimnasia de Chivilcoy",
+    "131652": "Atenas de Río Cuarto",
+    "17349": "Berazategui",
+    "17703": "Sportivo Italiano",
+    "17748": "Sol de América (Formosa)",
+    "17749": "Defensores de Villa Ramallo",
+    "18328": "San Martín de Formosa",
+    "18662": "Deportivo Camioneros",
+    "19143": "Alvarado",
+    "19685": "Estudiantes de Río Cuarto",
+    "21799": "Ciudad de Bolívar",
+    "22531": "Kimberley de Mar del Plata",
+    "2635": "Arsenal",
+    "2636": "Olimpo",
+    "5263": "Gimnasia de Jujuy",
+    "6499": "Luján",
+    "7": "Colón",
+    "9739": "Aldosivi",
+    "9740": "Almirante Brown",
+    "9743": "Ferro",
+}
 OTROS = {
+    "Alvarado": ["Alvarado (Mar del Plata)"],
+    "Colón": ["Colón (Santa Fe)"],
     "Godoy Cruz": ["Godoy Cruz Antonio Tomba"],
     "Gimnasia de Mendoza": ["Gimnasia (Mendoza)", "Gimnasia y Esgrima Mendoza"],
     "Gimnasia La Plata": ["Gimnasia y Esgrima La Plata", "Gimnasia LP"],
@@ -212,6 +251,8 @@ def clubes(p, t, k, alias, cfg):
         nombre = limpio(ficha[0])
         if ficha[2] in ID:
             return ID[ficha[2]]
+        if t == "ca" and ficha[2] in ID_COPA:
+            return ID_COPA[ficha[2]]
         if t == "sud" and nombre in ("racing", "racing club"):
             return "Racing de Montevideo"
         if t == "lib" and nombre == "universidad catolica":
