@@ -4413,10 +4413,49 @@ function crearMotorTemporada() {
       ep = anual.every((x) => x.pj === 30) ? sem('prom', 0, 'empates') : null;
     const bajas = descensos(anual, pr, ep);
     if (anual.every((x) => x.pj === 30) && (emp.anual || anual[0].hi === 1)) cam.liga = anual[0].t;
+    // Las series publicadas tienen prioridad. Al simular, sólo se completan lugares libres.
+    const recibidos = Object.create(null);
+    const auto = (id,k) => cfg.automaticos?.[id + '-' + k];
+    function alinear(id,k,pares) {
+      const lista = auto(id,k);
+      if (!lista?.length) return pares;
+      const salida = pares.slice(), usados = new Set(), ocupados = new Set();
+      const ubicar = (i,z) => {
+        salida[i] = [z.a,z.b];
+        if (z.g.some(gol)) recibidos[id + '-' + k + '-' + i] = z;
+        usados.add(z.a); usados.add(z.b); ocupados.add(i);
+      };
+      for (let i=0;i<pares.length;i++) {
+        const m=cfg.resultados?.[id+'-'+k+'-'+i];
+        if(m) ubicar(i,m);
+      }
+      for(const nivel of [2,1,0]) for(const z of lista) {
+        if(usados.has(z.a)||usados.has(z.b)) continue;
+        const i=pares.findIndex((par,j)=>!ocupados.has(j) &&
+          Number(par.includes(z.a))+Number(par.includes(z.b))>=nivel);
+        if(i>=0) ubicar(i,z);
+      }
+      const libres=pares.flat().filter(t=>t&&!usados.has(t));
+      const quedan=new Set(libres);
+      for(let i=0;i<pares.length;i++){
+        if(ocupados.has(i)) continue;
+        salida[i]=pares[i].map(t=>quedan.delete(t)?t:null);
+      }
+      for(let i=0;i<pares.length;i++){
+        if(ocupados.has(i)) continue;
+        salida[i]=salida[i].map(t=>{
+          if(t||!quedan.size)return t;
+          const candidato=quedan.values().next().value;
+          quedan.delete(candidato);
+          return candidato;
+        });
+      }
+      return salida;
+    }
     function partido(id, k, i, a, b, doble = false, neutral = false, grupo = false) {
       const key = id + '-' + k + '-' + i;
       const v = s.series[key],
-        acta = cfg.resultados?.[key];
+        acta = cfg.resultados?.[key] || recibidos[key];
       if (acta && a === acta.b && b === acta.a) [a, b] = [b, a];
       const coincide = (x) => x && x.a === a && x.b === b && x.g?.length === (doble ? 4 : 2);
       const oficial = coincide(acta) ? acta : null,
@@ -4508,6 +4547,7 @@ function crearMotorTemporada() {
       const puesto = (i) => (rows[i].pj && (emp[id] || rows[i].lo === rows[i].hi) ? rows[i].t : null);
       let pares = liga ? cruce.map((i) => [puesto(i), puesto(15 - i)]) : cfg.argentina;
       for (let k = 0; k < rondas[id].length; k++) {
+        pares = alinear(id,k,pares);
         const ganan = [],
           caen = [];
         for (let i = 0; i < pares.length; i++) {
@@ -4528,14 +4568,14 @@ function crearMotorTemporada() {
         cam['super' + i] = partido('super', 0, i, a, b, false, true).w;
       });
     const pos = (t) => cfg.clubes[t]?.[1] ?? 999;
-    const f1 = cfg.f1.map(([a, b], i) => partido('lib', 0, i, a, b, true).w);
-    const f2 = cfg.f2.map(([a, b], i) => partido('lib', 1, i, typeof a === 'number' ? f1[a] : a, b, true).w);
-    const f3 = f2.slice(0, 4).map((a, i) => {
-      let b = f2[7 - i];
+    const f1 = alinear('lib',0,cfg.f1).map(([a, b], i) => partido('lib', 0, i, a, b, true).w);
+    const f2 = alinear('lib',1,cfg.f2.map(([a,b])=>[typeof a==='number'?f1[a]:a,b]))
+      .map(([a,b],i)=>partido('lib',1,i,a,b,true).w);
+    const f3 = alinear('lib',2,f2.slice(0,4).map((a,i)=>[a,f2[7-i]])).map(([a,b], i) => {
       if (a && b && pos(a) < pos(b)) [a, b] = [b, a];
       return partido('lib', 2, i, a, b, true);
     });
-    const prev = cfg.primera.map(([a, b], i) => partido('sud', 0, i, a, b, true).w);
+    const prev = alinear('sud',0,cfg.primera).map(([a, b], i) => partido('sud', 0, i, a, b, true).w);
     const clasif = {};
     for (const id of ['lib', 'sud']) {
       const lib = id === 'lib',
@@ -4616,26 +4656,31 @@ function crearMotorTemporada() {
       const lib = id === 'lib',
         finalistas = clasif[id],
         real = d.cuadros?.copas?.[lib ? 'libertadores' : 'sudamericana'];
-      if (!real && (!finalistas || (!lib && !clasif.lib))) continue;
-      const primero = finalistas?.[0] || real.octavos.map((z) => z[1]),
-        segundo = finalistas?.[1] || (lib ? real.octavos : real.playoffs).map((z) => z[lib ? 0 : 1]);
-      let rivales = segundo,
-        ranking = [...primero, ...segundo];
-      if (!lib) {
-        ranking.push(...(clasif.lib?.[2] || real.playoffs.map((z) => z[0]).reverse()));
-        const po = real?.playoffs || segundo.map((t, i) => [clasif.lib[2][7 - i], t]);
-        rivales = po.map(([a, b], i) => partido('sud', 2, i, a, b, true).w);
+      const inicio = lib ? 4 : 3;
+      const hayCruces = (cfg.automaticos && [inicio,inicio+1,inicio+2,inicio+3].some(k=>auto(id,k)?.length));
+      if (!real && (!finalistas || (!lib && !clasif.lib)) && !hayCruces && !(id==='sud' && auto(id,2)?.length)) continue;
+      const primero = finalistas?.[0] || real?.octavos.map(z=>z[1]) || [],
+        segundo = finalistas?.[1] || (lib ? real?.octavos : real?.playoffs)?.map(z=>z[lib ? 0 : 1]) || [];
+      let rivales = segundo, ranking=[...primero,...segundo];
+      const vacios=()=>Array.from({length:8},()=>[null,null]);
+      if(!lib) {
+        const terceros=clasif.lib?.[2] || real?.playoffs.map(z=>z[0]).reverse() || [];
+        ranking.push(...terceros);
+        const po=real?.playoffs || (segundo.length && terceros.length ?
+          segundo.map((t,i)=>[terceros[7-i],t]) : vacios());
+        rivales=alinear('sud',2,po).map(([a,b],i)=>partido('sud',2,i,a,b,true).w);
       }
-      const inicio = lib ? 4 : 3,
-        r = real ? null : sem(id, inicio, 'octavos');
-      if (!real && (!r || !rivales.every(Boolean))) continue;
-      const cabezas = real ? null : mezclar(primero, r),
-        resto = real ? null : mezclar(rivales, r);
-      let pares = real
-        ? real.octavos.map(([a, b]) => [lib ? a : rivales['ABCDEFGH'.indexOf(a[1])], b])
-        : cabezas.map((x, i) => [resto[i], x]);
-      for (let k = inicio; k < inicio + 4; k++) {
-        const fin = k === inicio + 3;
+      const r=real?null:sem(id,inicio,'octavos');
+      let pares;
+      if(real) pares=real.octavos.map(([a,b])=>[lib?a:rivales['ABCDEFGH'.indexOf(a[1])],b]);
+      else if(r && rivales.length===8 && rivales.every(Boolean) && primero.length===8){
+        const cabezas=mezclar(primero,r), resto=mezclar(rivales,r);
+        pares=cabezas.map((x,i)=>[resto[i],x]);
+      } else if(hayCruces) pares=vacios();
+      else continue;
+      for(let k=inicio;k<inicio+4;k++) {
+        const fin=k===inicio+3;
+        pares=alinear(id,k,pares);
         const ganan = pares.map(([a, b], i) => {
           if (k !== inicio && !fin && ranking.indexOf(a) < ranking.indexOf(b)) [a, b] = [b, a];
           return partido(id, k, i, a, b, !fin, fin).w;
@@ -5606,12 +5651,14 @@ function PanelTemporada({ d, ini, esc, camiseta, cuentas, abrir, oficial, estado
         : id === 'ca'
           ? 'Partido único en cancha neutral. El ganador de la copa incide en la clasificación a la Libertadores.'
           : gs
-            ? 'El sorteo de prueba respeta los bombos y las restricciones por país.'
+            ? (d.copas?.[names[id]]?.grupos?.length===8 ? 'Fixture de grupos cargado. Los resultados definitivos quedan fijos.' : 'El sorteo de prueba respeta los bombos y las restricciones por país.')
             : 'Series de ida y vuelta hasta semifinales. La final se juega a partido único. Los goles de ida, vuelta y penales se leen en el orden de los equipos.';
     let h = tab + head(tt, acciones, info);
     if (!sup && !arbol) h += navs('paso', n, k);
     if (continente && d.cuadros?.copas?.[names[id]])
       h += aviso('El cuadro oficial está disponible. ' + boton('oficial', 'Abrir cuadro oficial', 'px-dark'));
+    if (!gs && d.simulador.automaticos?.[id+'-'+k]?.length)
+      h+=ayuda('Cruces publicados por el proveedor. El orden del cuadro es provisorio hasta conocer los enfrentamientos de la próxima ronda.');
     if (gs && !arbol) h += faseGrupos(id, k);
     else {
       const fases = arbol ? n.map((_, i) => i).filter((i) => !continente || i >= (lib ? 4 : 2)) : [k];
@@ -5636,7 +5683,7 @@ function PanelTemporada({ d, ini, esc, camiseta, cuentas, abrir, oficial, estado
               : boton('previas', 'Completar las fases anteriores', 'px-dark')),
         );
       }
-      if (continente && !d.cuadros?.copas?.[names[id]] && k === (lib ? 4 : 3) && rows.length && !arbol)
+      if (continente && !d.cuadros?.copas?.[names[id]] && !d.simulador.automaticos?.[id+'-'+k]?.length && k === (lib ? 4 : 3) && rows.length && !arbol)
         h += boton('octavos', 'Volver a sortear octavos', 'px-light');
       if (rows.length)
         h +=
@@ -5946,6 +5993,20 @@ function PanelTemporada({ d, ini, esc, camiseta, cuentas, abrir, oficial, estado
     return h;
   }
 
+  function estadoResultados(){
+    const info=d.seguimiento;
+    if(!info) return aviso(esc(d.estadoFuente||'Se utiliza el corte de la redacción.'));
+    const hora=new Date(info.guardado).toLocaleString('es-AR',{timeZone:'America/Argentina/Buenos_Aires',dateStyle:'short',timeStyle:'short',hour12:false});
+    const actual=grilla(['Torneo','Identificados','Finalizados','Fuente'],
+      info.cobertura.map(([t,n,g,estado])=>[esc(t),n,g,esc(estado)]),'px-datos');
+    const pendientes=info.pendientes.length?aviso('Hay '+info.pendientes.length+' eventos para revisar. Los datos dudosos quedan fuera de las cuentas.'):'';
+    const recientes=info.ultimos.length ? sec('Últimos resultados confirmados',grilla(['Día','Torneo','Local','Resultado','Visitante'],info.ultimos.map(([fecha,t,a,b,g,pen])=>[
+      esc(fecha.slice(5).split('-').reverse().join('/')),esc(t),esc(a),esc(g.join('–')+(pen?' ('+pen.join('–')+' por penales)':'')),esc(b)]),'px-datos')) : '';
+    return sec('Actualización automática',
+      '<div class="px-texto"><p><strong>Último guardado · '+esc(hora)+' (hora argentina)</strong></p><p>'+esc(d.estadoFuente)+'</p></div>'+
+      actual+ayuda('Identificados incluye los partidos programados que ya figuran en la fuente. Finalizados cuenta sólo los marcadores recibidos. El fixture de la calculadora se conserva completo.')+pendientes,
+      '<a class="px-link" href="https://github.com/federozen/calculadora-copas-2027/actions/workflows/resultados.yml" rel="noopener" target="_blank">Ver ejecuciones ↗</a>')+recientes;
+  }
   function datos() {
     const rows = clubes.map((t, i) => {
       const { a, b, f } = T.baseEquipo(d, s, t);
@@ -5972,6 +6033,7 @@ function PanelTemporada({ d, ini, esc, camiseta, cuentas, abrir, oficial, estado
     );
     return (
       head('Datos de partida', boton('importar', 'Abrir escenario', 'px-light')) +
+      estadoResultados() +
       sec(
         'Cómo se calculan las proyecciones',
         `<div class="px-texto"><p>Los dos años de arrastre tienen 32 partidos cada uno. Dejá la celda vacía si el equipo no jugó en Primera. Un cero significa que jugó y no sumó.</p>
@@ -5979,7 +6041,7 @@ function PanelTemporada({ d, ini, esc, camiseta, cuentas, abrir, oficial, estado
       <p>Un modelo de Poisson estima los goles, con ventaja de local cuando corresponde. Al azar equipara victoria local, empate y victoria visitante. Las probabilidades siempre usan el modelo de rendimiento. Los desempates sin datos se sortean sólo al simular.</p>
       <p>Para 2028 se proyectan tres cupos de Libertadores por la Anual y seis de Sudamericana, con los ajustes por títulos. Las reglas locales de cupos y desempates son supuestos de trabajo hasta contar con el reglamento definitivo.</p>
       <p>El fixture se tomó de la <a href="https://www.ligaprofesional.ar/notas/primera/2026/12/22/se-conocio-el-fixture-2027/" target="_blank" rel="noopener">LPF</a>. Las fechas indican la semana de referencia. Los grupos y llaves que sorteás acá son de prueba.</p>
-      <p>${esc(d.estadoFuente || (d.consultarCorte && /^https?:$/.test(location.protocol) ? 'Se consulta el último corte del medio cada minuto.' : 'Este archivo incluye los resultados del corte indicado arriba. No consulta marcadores en vivo.'))}</p></div>`,
+      </div>`,
       ) +
       `<form id="pxFormulario" class="px-box">${head('Puntos y fuerza por club', `<div class="px-inline">${boton('resetdatos', 'Restablecer', 'px-light')}<button class="px-btn px-green" type="submit">Guardar cambios</button></div>`, 'Se guardan en este navegador. Los cambios recalculan los promedios y las probabilidades.')}
       ${grilla(enc, rows, 'px-pos')}<button type="submit" class="px-btn px-dark">Guardar cambios</button></form>`
@@ -7388,7 +7450,7 @@ else{
       const anterior=publicado(b.id);
       instalarCuadros(args.datos.cuadros,datos.anio);
       if(!anterior&&publicado(b.id)&&$('ventana').open&&$('contenido').querySelector('.bolilleros,#fases'))abrirOficial(b.id);
-      if(args.datos.actualizado===datos.actualizado&&args.datos.estadoFuente===datos.estadoFuente&&JSON.stringify(args.datos.cuadros)===JSON.stringify(datos.cuadros)&&JSON.stringify(args.datos.simulador)===JSON.stringify(datos.simulador)){if(publicado(b.id)&&!$('abrirCuadro'))pintar();alto();return}
+      if(JSON.stringify(args.datos)===JSON.stringify(datos)){if(publicado(b.id)&&!$('abrirCuadro'))pintar();alto();return}
       if($('ventana').open||document.activeElement?.tagName==='INPUT'){alto();return}
     }catch(e){console.warn('Se mantienen las últimas actas verificadas.',e.message);return}
   }
