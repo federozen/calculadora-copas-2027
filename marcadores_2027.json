@@ -9,8 +9,680 @@
   "si": "2026-12-30",
   "sud": "2026-12-30"
  },
- "guardado": "2026-12-30T13:21:12-03:00",
+ "guardado": "2026-12-30T13:31:11-03:00",
  "partidos": {
+  "ca-401950219": {
+   "fase": "round-of-64",
+   "fecha": "2027-01-20",
+   "grupo": "",
+   "id": "401950219",
+   "local": [
+    "Sarmiento (Junín)",
+    "Sarmiento (J)",
+    "10158",
+    "SARM"
+   ],
+   "nota": "Copa Argentina, Round of 64",
+   "t": "ca",
+   "tramo": "",
+   "visita": [
+    "Deportivo Maipú",
+    "Maipú",
+    "11978",
+    "CDM"
+   ]
+  },
+  "ca-401950220": {
+   "fase": "round-of-64",
+   "fecha": "2027-01-20",
+   "grupo": "",
+   "id": "401950220",
+   "local": [
+    "Talleres (Córdoba)",
+    "Talleres",
+    "19",
+    "TALL"
+   ],
+   "nota": "Copa Argentina, Round of 64",
+   "t": "ca",
+   "tramo": "",
+   "visita": [
+    "Luján",
+    "Luján",
+    "6499",
+    "LUJ"
+   ]
+  },
+  "ca-401950221": {
+   "fase": "round-of-64",
+   "fecha": "2027-01-20",
+   "grupo": "",
+   "id": "401950221",
+   "local": [
+    "Unión (Santa Fe)",
+    "Unión (SF)",
+    "20",
+    "USF"
+   ],
+   "nota": "Copa Argentina, Round of 64",
+   "t": "ca",
+   "tramo": "",
+   "visita": [
+    "Temperley",
+    "Temperley",
+    "10162",
+    "TEMP"
+   ]
+  },
+  "ca-401950222": {
+   "fase": "round-of-64",
+   "fecha": "2027-01-20",
+   "grupo": "",
+   "id": "401950222",
+   "local": [
+    "Deportivo Madryn",
+    "Dep. Madryn",
+    "18260",
+    "DMA"
+   ],
+   "nota": "Copa Argentina, Round of 64",
+   "t": "ca",
+   "tramo": "",
+   "visita": [
+    "Gimnasia y Tiro (Salta)",
+    "G y T (Salta)",
+    "10743",
+    "GYT"
+   ]
+  },
+  "ca-401950223": {
+   "fase": "round-of-64",
+   "fecha": "2027-01-20",
+   "grupo": "",
+   "id": "401950223",
+   "local": [
+    "Gimnasia La Plata",
+    "Gimnasia LP",
+    "9",
+    "GLP"
+   ],
+   "nota": "Copa Argentina, Round of 64",
+   "t": "ca",
+   "tramo": "",
+   "visita": [
+    "Excursionistas",
+    "Excursionist",
+    "10054",
+    "EXC"
+   ]
+  },
+  "ca-401950224": {
+   "fase": "round-of-64",
+   "fecha": "2027-01-20",
+   "grupo": "",
+   "id": "401950224",
+   "local": [
+    "Instituto (Córdoba)",
+    "Instituto",
+    "2975",
+    "IACC"
+   ],
+   "nota": "Copa Argentina, Round of 64",
+   "t": "ca",
+   "tramo": "",
+   "visita": [
+    "Deportivo Morón",
+    "Morón",
+    "10154",
+    "MOR"
+   ]
+  },
+  "ca-401950231": {
+   "fase": "round-of-64",
+   "fecha": "2027-01-20",
+   "grupo": "",
+   "id": "401950231",
+   "local": [
+    "Huracán",
+    "Huracán",
+    "10",
+    "HUR"
+   ],
+   "nota": "Copa Argentina, Round of 64",
+   "t": "ca",
+   "tramo": "",
+   "visita": [
+    "Gimnasia Chivilcoy",
+    "Chivilcoy",
+    "131651",
+    "CHI"
+   ]
+  },
+  "ca-401950232": {
+   "fase": "round-of-64",
+   "fecha": "2027-01-20",
+   "grupo": "",
+   "id": "401950232",
+   "local": [
+    "Lanús",
+    "Lanús",
+    "12",
+    "LAN"
+   ],
+   "nota": "Copa Argentina, Round of 64",
+   "t": "ca",
+   "tramo": "",
+   "visita": [
+    "Olimpo",
+    "Olimpo",
+    "2636",
+    "OBB"
+   ]
+  },
+  "ca-401950233": {
+   "fase": "round-of-64",
+   "fecha": "2027-01-20",
+   "grupo": "",
+   "id": "401950233",
+   "local": [
+    "Banfield",
+    "Banfield",
+    "235",
+    "BAN"
+   ],
+   "nota": "Copa Argentina, Round of 64",
+   "t": "ca",
+   "tramo": "",
+   "visita": [
+    "Talleres de Remedios",
+    "Talleres RE",
+    "10161",
+    "REM"
+   ]
+  },
+  "ca-401950234": {
+   "fase": "round-of-64",
+   "fecha": "2027-01-20",
+   "grupo": "",
+   "id": "401950234",
+   "local": [
+    "Barracas Central",
+    "Barracas",
+    "10060",
+    "BAR"
+   ],
+   "nota": "Copa Argentina, Round of 64",
+   "t": "ca",
+   "tramo": "",
+   "visita": [
+    "Atlanta",
+    "Atlanta",
+    "10146",
+    "ATL"
+   ]
+  },
+  "ca-401950235": {
+   "fase": "round-of-64",
+   "fecha": "2027-01-20",
+   "grupo": "",
+   "id": "401950235",
+   "local": [
+    "Defensa y Justicia",
+    "Def. y Jus.",
+    "8950",
+    "DYJ"
+   ],
+   "nota": "Copa Argentina, Round of 64",
+   "t": "ca",
+   "tramo": "",
+   "visita": [
+    "Colón (Santa Fe)",
+    "Colón SF",
+    "7",
+    "COL"
+   ]
+  },
+  "ca-401950236": {
+   "fase": "round-of-64",
+   "fecha": "2027-01-20",
+   "grupo": "",
+   "id": "401950236",
+   "local": [
+    "Vélez Sarsfield",
+    "Vélez",
+    "21",
+    "VEL"
+   ],
+   "nota": "Copa Argentina, Round of 64",
+   "t": "ca",
+   "tramo": "",
+   "visita": [
+    "San Martín de Formosa",
+    "SM Formosa",
+    "18328",
+    "SMF"
+   ]
+  },
+  "ca-401950237": {
+   "fase": "round-of-64",
+   "fecha": "2027-01-20",
+   "grupo": "",
+   "id": "401950237",
+   "local": [
+    "Godoy Cruz Antonio Tomba",
+    "Godoy Cruz",
+    "6756",
+    "GCM"
+   ],
+   "nota": "Copa Argentina, Round of 64",
+   "t": "ca",
+   "tramo": "",
+   "visita": [
+    "Colegiales",
+    "Colegiales",
+    "10149",
+    "COL"
+   ]
+  },
+  "ca-401950238": {
+   "fase": "round-of-64",
+   "fecha": "2027-01-20",
+   "grupo": "",
+   "id": "401950238",
+   "local": [
+    "Central Córdoba (Santiago del Estero)",
+    "C. Córdoba (SE)",
+    "11989",
+    "CTR"
+   ],
+   "nota": "Copa Argentina, Round of 64",
+   "t": "ca",
+   "tramo": "",
+   "visita": [
+    "Camioneros",
+    "Camioneros",
+    "18662",
+    "CAM"
+   ]
+  },
+  "ca-401950239": {
+   "fase": "round-of-64",
+   "fecha": "2027-01-20",
+   "grupo": "",
+   "id": "401950239",
+   "local": [
+    "San Lorenzo",
+    "San Lorenzo",
+    "18",
+    "SLO"
+   ],
+   "nota": "Copa Argentina, Round of 64",
+   "t": "ca",
+   "tramo": "",
+   "visita": [
+    "Kimberley de Mar del Plata",
+    "Kimberley",
+    "22531",
+    "KIM"
+   ]
+  },
+  "ca-401950240": {
+   "fase": "round-of-64",
+   "fecha": "2027-01-20",
+   "grupo": "",
+   "id": "401950240",
+   "local": [
+    "Rosario Central",
+    "Rosario Central",
+    "17",
+    "ROS"
+   ],
+   "nota": "Copa Argentina, Round of 64",
+   "t": "ca",
+   "tramo": "",
+   "visita": [
+    "Douglas Haig",
+    "Douglas Haig",
+    "11942",
+    "CADH"
+   ]
+  },
+  "ca-401950241": {
+   "fase": "round-of-64",
+   "fecha": "2027-01-20",
+   "grupo": "",
+   "id": "401950241",
+   "local": [
+    "Independiente",
+    "Independiente",
+    "11",
+    "IND"
+   ],
+   "nota": "Copa Argentina, Round of 64",
+   "t": "ca",
+   "tramo": "",
+   "visita": [
+    "Defensores de Belgrano (Villa Ramallo)",
+    "Defensores d",
+    "17749",
+    "DVR"
+   ]
+  },
+  "ca-401950242": {
+   "fase": "round-of-64",
+   "fecha": "2027-01-20",
+   "grupo": "",
+   "id": "401950242",
+   "local": [
+    "Atlético Tucumán",
+    "Atl Tucumán",
+    "9785",
+    "CAT"
+   ],
+   "nota": "Copa Argentina, Round of 64",
+   "t": "ca",
+   "tramo": "",
+   "visita": [
+    "Ciudad de Bolívar",
+    "Ciudad Bolívar",
+    "21799",
+    "CDB"
+   ]
+  },
+  "ca-401950243": {
+   "fase": "round-of-64",
+   "fecha": "2027-01-20",
+   "grupo": "",
+   "id": "401950243",
+   "local": [
+    "Tigre",
+    "Tigre",
+    "7767",
+    "TIG"
+   ],
+   "nota": "Copa Argentina, Round of 64",
+   "t": "ca",
+   "tramo": "",
+   "visita": [
+    "Alvarado (Mar del Plata)",
+    "Alvarado",
+    "19143",
+    "ALV"
+   ]
+  },
+  "ca-401950245": {
+   "fase": "round-of-64",
+   "fecha": "2027-01-20",
+   "grupo": "",
+   "id": "401950245",
+   "local": [
+    "Boca Juniors",
+    "Boca",
+    "5",
+    "CABJ"
+   ],
+   "nota": "Copa Argentina, Round of 64",
+   "t": "ca",
+   "tramo": "",
+   "visita": [
+    "Sportivo Atenas",
+    "Atenas",
+    "131652",
+    "ATN"
+   ]
+  },
+  "ca-401950246": {
+   "fase": "round-of-64",
+   "fecha": "2027-01-20",
+   "grupo": "",
+   "id": "401950246",
+   "local": [
+    "Platense",
+    "Platense",
+    "7764",
+    "PLA"
+   ],
+   "nota": "Copa Argentina, Round of 64",
+   "t": "ca",
+   "tramo": "",
+   "visita": [
+    "Berazategui",
+    "Berazategui",
+    "17349",
+    "BER"
+   ]
+  },
+  "ca-401950247": {
+   "fase": "round-of-64",
+   "fecha": "2027-01-20",
+   "grupo": "",
+   "id": "401950247",
+   "local": [
+    "Aldosivi",
+    "Aldosivi",
+    "9739",
+    "ALDO"
+   ],
+   "nota": "Copa Argentina, Round of 64",
+   "t": "ca",
+   "tramo": "",
+   "visita": [
+    "Almirante Brown",
+    "Alte Brown",
+    "9740",
+    "ALM"
+   ]
+  },
+  "ca-401950248": {
+   "fase": "round-of-64",
+   "fecha": "2027-01-20",
+   "grupo": "",
+   "id": "401950248",
+   "local": [
+    "Estudiantes de Río Cuarto",
+    "Estudiantes RC",
+    "19685",
+    "AAE"
+   ],
+   "nota": "Copa Argentina, Round of 64",
+   "t": "ca",
+   "tramo": "",
+   "visita": [
+    "Ferro Carril Oeste",
+    "Ferro",
+    "9743",
+    "FCO"
+   ]
+  },
+  "ca-401950249": {
+   "fase": "round-of-64",
+   "fecha": "2027-01-20",
+   "grupo": "",
+   "id": "401950249",
+   "local": [
+    "Gimnasia (Mendoza)",
+    "Gimnasia (M)",
+    "11972",
+    "GMZ"
+   ],
+   "nota": "Copa Argentina, Round of 64",
+   "t": "ca",
+   "tramo": "",
+   "visita": [
+    "Midland",
+    "Midland",
+    "10109",
+    "MID"
+   ]
+  },
+  "ca-401950250": {
+   "fase": "round-of-64",
+   "fecha": "2027-01-20",
+   "grupo": "",
+   "id": "401950250",
+   "local": [
+    "Argentinos Juniors",
+    "Argentinos",
+    "3",
+    "ARGJ"
+   ],
+   "nota": "Copa Argentina, Round of 64",
+   "t": "ca",
+   "tramo": "",
+   "visita": [
+    "Sportivo Italiano",
+    "Italiano",
+    "17703",
+    "CLU"
+   ]
+  },
+  "ca-401950251": {
+   "fase": "round-of-64",
+   "fecha": "2027-01-20",
+   "grupo": "",
+   "id": "401950251",
+   "local": [
+    "Estudiantes de La Plata",
+    "Estudiantes",
+    "8",
+    "EST"
+   ],
+   "nota": "Copa Argentina, Round of 64",
+   "t": "ca",
+   "tramo": "",
+   "visita": [
+    "Arsenal Sarandi",
+    "Arsenal Sarandi",
+    "2635",
+    "ARS"
+   ]
+  },
+  "ca-401950252": {
+   "fase": "round-of-64",
+   "fecha": "2027-01-20",
+   "grupo": "",
+   "id": "401950252",
+   "local": [
+    "Racing Club",
+    "Racing",
+    "15",
+    "RAC"
+   ],
+   "nota": "Copa Argentina, Round of 64",
+   "t": "ca",
+   "tramo": "",
+   "visita": [
+    "Cipolletti",
+    "Cipolletti",
+    "11927",
+    "CIP"
+   ]
+  },
+  "ca-401950253": {
+   "fase": "round-of-64",
+   "fecha": "2027-01-20",
+   "grupo": "",
+   "id": "401950253",
+   "local": [
+    "River Plate",
+    "River Plate",
+    "16",
+    "RIV"
+   ],
+   "nota": "Copa Argentina, Round of 64",
+   "t": "ca",
+   "tramo": "",
+   "visita": [
+    "Sol de America",
+    "Sol de Ameri",
+    "17748",
+    "Sol de Ameri"
+   ]
+  },
+  "ca-401950254": {
+   "fase": "round-of-64",
+   "fecha": "2027-01-20",
+   "grupo": "",
+   "id": "401950254",
+   "local": [
+    "Belgrano (Córdoba)",
+    "Belgrano",
+    "4",
+    "BEL"
+   ],
+   "nota": "Copa Argentina, Round of 64",
+   "t": "ca",
+   "tramo": "",
+   "visita": [
+    "Sacachispas",
+    "Sacachispas",
+    "10051",
+    "SAC"
+   ]
+  },
+  "ca-401950255": {
+   "fase": "round-of-64",
+   "fecha": "2027-01-20",
+   "grupo": "",
+   "id": "401950255",
+   "local": [
+    "Deportivo Riestra",
+    "Riestra",
+    "17702",
+    "RIE"
+   ],
+   "nota": "Copa Argentina, Round of 64",
+   "t": "ca",
+   "tramo": "",
+   "visita": [
+    "Gimnasia y Esgrima (Jujuy)",
+    "Gimnasia J.",
+    "5263",
+    "GEJ"
+   ]
+  },
+  "ca-401950256": {
+   "fase": "round-of-64",
+   "fecha": "2027-01-20",
+   "grupo": "",
+   "id": "401950256",
+   "local": [
+    "Newell's Old Boys",
+    "Newell's",
+    "14",
+    "NOB"
+   ],
+   "nota": "Copa Argentina, Round of 64",
+   "t": "ca",
+   "tramo": "",
+   "visita": [
+    "Cañuelas",
+    "Cañuelas",
+    "10046",
+    "CAN"
+   ]
+  },
+  "ca-401950257": {
+   "fase": "round-of-64",
+   "fecha": "2027-01-20",
+   "grupo": "",
+   "id": "401950257",
+   "local": [
+    "Independiente Rivadavia",
+    "Ind. Rivadavia",
+    "9744",
+    "RIV"
+   ],
+   "nota": "Copa Argentina, Round of 64",
+   "t": "ca",
+   "tramo": "",
+   "visita": [
+    "Tristán Suárez",
+    "T. Suárez",
+    "10163",
+    "TRI"
+   ]
+  },
   "liga-401949749": {
    "fase": "torneo-apertura",
    "fecha": "2027-01-31",
@@ -240,6 +912,27 @@
     "Rosario Central",
     "17",
     "ROS"
+   ]
+  },
+  "liga-401949761": {
+   "fase": "torneo-apertura",
+   "fecha": "2027-02-21",
+   "grupo": "Group A",
+   "id": "401949761",
+   "local": [
+    "Gimnasia (Mendoza)",
+    "Gimnasia (M)",
+    "11972",
+    "GMZ"
+   ],
+   "nota": "Argentine LPF",
+   "t": "liga",
+   "tramo": "",
+   "visita": [
+    "Gimnasia La Plata",
+    "Gimnasia LP",
+    "9",
+    "GLP"
    ]
   },
   "liga-401949762": {
@@ -494,6 +1187,27 @@
     "BAR"
    ]
   },
+  "liga-401949775": {
+   "fase": "torneo-apertura",
+   "fecha": "2027-02-28",
+   "grupo": "Group B",
+   "id": "401949775",
+   "local": [
+    "Barracas Central",
+    "Barracas",
+    "10060",
+    "BAR"
+   ],
+   "nota": "Argentine LPF",
+   "t": "liga",
+   "tramo": "",
+   "visita": [
+    "Argentinos Juniors",
+    "Argentinos",
+    "3",
+    "ARGJ"
+   ]
+  },
   "liga-401949776": {
    "fase": "torneo-apertura",
    "fecha": "2027-02-07",
@@ -576,6 +1290,27 @@
     "Racing",
     "15",
     "RAC"
+   ]
+  },
+  "liga-401949780": {
+   "fase": "torneo-apertura",
+   "fecha": "2027-03-07",
+   "grupo": "Group A",
+   "id": "401949780",
+   "local": [
+    "Unión (Santa Fe)",
+    "Unión (SF)",
+    "20",
+    "USF"
+   ],
+   "nota": "Argentine LPF",
+   "t": "liga",
+   "tramo": "",
+   "visita": [
+    "Lanús",
+    "Lanús",
+    "12",
+    "LAN"
    ]
   },
   "liga-401949781": {
@@ -767,6 +1502,90 @@
     "BAN"
    ]
   },
+  "liga-401949791": {
+   "fase": "torneo-apertura",
+   "fecha": "2027-02-21",
+   "grupo": "Group A",
+   "id": "401949791",
+   "local": [
+    "Unión (Santa Fe)",
+    "Unión (SF)",
+    "20",
+    "USF"
+   ],
+   "nota": "Argentine LPF",
+   "t": "liga",
+   "tramo": "",
+   "visita": [
+    "Central Córdoba (Santiago del Estero)",
+    "C. Córdoba (SE)",
+    "11989",
+    "CTR"
+   ]
+  },
+  "liga-401949792": {
+   "fase": "torneo-apertura",
+   "fecha": "2027-02-21",
+   "grupo": "Group B",
+   "id": "401949792",
+   "local": [
+    "Racing Club",
+    "Racing",
+    "15",
+    "RAC"
+   ],
+   "nota": "Argentine LPF",
+   "t": "liga",
+   "tramo": "",
+   "visita": [
+    "Barracas Central",
+    "Barracas",
+    "10060",
+    "BAR"
+   ]
+  },
+  "liga-401949793": {
+   "fase": "torneo-apertura",
+   "fecha": "2027-03-21",
+   "grupo": "Group B",
+   "id": "401949793",
+   "local": [
+    "Sarmiento (Junín)",
+    "Sarmiento (J)",
+    "10158",
+    "SARM"
+   ],
+   "nota": "Argentine LPF",
+   "t": "liga",
+   "tramo": "",
+   "visita": [
+    "Independiente Rivadavia",
+    "Ind. Rivadavia",
+    "9744",
+    "RIV"
+   ]
+  },
+  "liga-401949794": {
+   "fase": "torneo-apertura",
+   "fecha": "2027-03-21",
+   "grupo": "Group A",
+   "id": "401949794",
+   "local": [
+    "Instituto (Córdoba)",
+    "Instituto",
+    "2975",
+    "IACC"
+   ],
+   "nota": "Argentine LPF",
+   "t": "liga",
+   "tramo": "",
+   "visita": [
+    "Boca Juniors",
+    "Boca",
+    "5",
+    "CABJ"
+   ]
+  },
   "liga-401949795": {
    "fase": "torneo-apertura",
    "fecha": "2027-01-31",
@@ -851,6 +1670,27 @@
     "RAC"
    ]
   },
+  "liga-401949799": {
+   "fase": "torneo-apertura",
+   "fecha": "2027-02-21",
+   "grupo": "Group B",
+   "id": "401949799",
+   "local": [
+    "Huracán",
+    "Huracán",
+    "10",
+    "HUR"
+   ],
+   "nota": "Argentine LPF",
+   "t": "liga",
+   "tramo": "",
+   "visita": [
+    "Platense",
+    "Platense",
+    "7764",
+    "PLA"
+   ]
+  },
   "liga-401949800": {
    "fase": "torneo-apertura",
    "fecha": "2027-02-07",
@@ -870,6 +1710,48 @@
     "Atl Tucumán",
     "9785",
     "CAT"
+   ]
+  },
+  "liga-401949801": {
+   "fase": "torneo-apertura",
+   "fecha": "2027-03-07",
+   "grupo": "Group B",
+   "id": "401949801",
+   "local": [
+    "Argentinos Juniors",
+    "Argentinos",
+    "3",
+    "ARGJ"
+   ],
+   "nota": "Argentine LPF",
+   "t": "liga",
+   "tramo": "",
+   "visita": [
+    "Defensa y Justicia",
+    "Def. y Jus.",
+    "8950",
+    "DYJ"
+   ]
+  },
+  "liga-401949802": {
+   "fase": "torneo-apertura",
+   "fecha": "2027-02-28",
+   "grupo": "Group A",
+   "id": "401949802",
+   "local": [
+    "Independiente",
+    "Independiente",
+    "11",
+    "IND"
+   ],
+   "nota": "Argentine LPF",
+   "t": "liga",
+   "tramo": "",
+   "visita": [
+    "Sarmiento (Junín)",
+    "Sarmiento (J)",
+    "10158",
+    "SARM"
    ]
   },
   "liga-401949805": {
@@ -935,6 +1817,27 @@
     "CABJ"
    ]
   },
+  "liga-401949808": {
+   "fase": "torneo-apertura",
+   "fecha": "2027-02-28",
+   "grupo": "Group A",
+   "id": "401949808",
+   "local": [
+    "Central Córdoba (Santiago del Estero)",
+    "C. Córdoba (SE)",
+    "11989",
+    "CTR"
+   ],
+   "nota": "Argentine LPF",
+   "t": "liga",
+   "tramo": "",
+   "visita": [
+    "River Plate",
+    "River Plate",
+    "16",
+    "RIV"
+   ]
+  },
   "liga-401949810": {
    "fase": "torneo-apertura",
    "fecha": "2027-02-07",
@@ -954,6 +1857,48 @@
     "Godoy Cruz",
     "6756",
     "GCM"
+   ]
+  },
+  "liga-401949811": {
+   "fase": "torneo-apertura",
+   "fecha": "2027-02-21",
+   "grupo": "Group A",
+   "id": "401949811",
+   "local": [
+    "Deportivo Riestra",
+    "Riestra",
+    "17702",
+    "RIE"
+   ],
+   "nota": "Argentine LPF",
+   "t": "liga",
+   "tramo": "",
+   "visita": [
+    "Independiente",
+    "Independiente",
+    "11",
+    "IND"
+   ]
+  },
+  "liga-401949813": {
+   "fase": "torneo-apertura",
+   "fecha": "2027-02-28",
+   "grupo": "Group A",
+   "id": "401949813",
+   "local": [
+    "Vélez Sarsfield",
+    "Vélez",
+    "21",
+    "VEL"
+   ],
+   "nota": "Argentine LPF",
+   "t": "liga",
+   "tramo": "",
+   "visita": [
+    "Huracán",
+    "Huracán",
+    "10",
+    "HUR"
    ]
   },
   "liga-401949814": {
@@ -998,6 +1943,48 @@
     "RIV"
    ]
   },
+  "liga-401949816": {
+   "fase": "torneo-apertura",
+   "fecha": "2027-02-28",
+   "grupo": "Group A",
+   "id": "401949816",
+   "local": [
+    "Defensa y Justicia",
+    "Def. y Jus.",
+    "8950",
+    "DYJ"
+   ],
+   "nota": "Argentine LPF",
+   "t": "liga",
+   "tramo": "",
+   "visita": [
+    "Racing Club",
+    "Racing",
+    "15",
+    "RAC"
+   ]
+  },
+  "liga-401949817": {
+   "fase": "torneo-apertura",
+   "fecha": "2027-02-21",
+   "grupo": "Group B",
+   "id": "401949817",
+   "local": [
+    "Argentinos Juniors",
+    "Argentinos",
+    "3",
+    "ARGJ"
+   ],
+   "nota": "Argentine LPF",
+   "t": "liga",
+   "tramo": "",
+   "visita": [
+    "San Lorenzo",
+    "San Lorenzo",
+    "18",
+    "SLO"
+   ]
+  },
   "liga-401949818": {
    "fase": "torneo-apertura",
    "fecha": "2027-02-14",
@@ -1017,6 +2004,27 @@
     "Argentinos",
     "3",
     "ARGJ"
+   ]
+  },
+  "liga-401949819": {
+   "fase": "torneo-apertura",
+   "fecha": "2027-02-28",
+   "grupo": "Group B",
+   "id": "401949819",
+   "local": [
+    "Belgrano (Córdoba)",
+    "Belgrano",
+    "4",
+    "BEL"
+   ],
+   "nota": "Argentine LPF",
+   "t": "liga",
+   "tramo": "",
+   "visita": [
+    "Gimnasia (Mendoza)",
+    "Gimnasia (M)",
+    "11972",
+    "GMZ"
    ]
   },
   "liga-401949820": {
@@ -1040,6 +2048,69 @@
     "CAT"
    ]
   },
+  "liga-401949822": {
+   "fase": "torneo-apertura",
+   "fecha": "2027-03-21",
+   "grupo": "Group B",
+   "id": "401949822",
+   "local": [
+    "Argentinos Juniors",
+    "Argentinos",
+    "3",
+    "ARGJ"
+   ],
+   "nota": "Argentine LPF",
+   "t": "liga",
+   "tramo": "",
+   "visita": [
+    "Newell's Old Boys",
+    "Newell's",
+    "14",
+    "NOB"
+   ]
+  },
+  "liga-401949823": {
+   "fase": "torneo-apertura",
+   "fecha": "2027-02-28",
+   "grupo": "Group A",
+   "id": "401949823",
+   "local": [
+    "Newell's Old Boys",
+    "Newell's",
+    "14",
+    "NOB"
+   ],
+   "nota": "Argentine LPF",
+   "t": "liga",
+   "tramo": "",
+   "visita": [
+    "Unión (Santa Fe)",
+    "Unión (SF)",
+    "20",
+    "USF"
+   ]
+  },
+  "liga-401949824": {
+   "fase": "torneo-apertura",
+   "fecha": "2027-02-21",
+   "grupo": "Group B",
+   "id": "401949824",
+   "local": [
+    "Atlético Tucumán",
+    "Atl Tucumán",
+    "9785",
+    "CAT"
+   ],
+   "nota": "Argentine LPF",
+   "t": "liga",
+   "tramo": "",
+   "visita": [
+    "Instituto (Córdoba)",
+    "Instituto",
+    "2975",
+    "IACC"
+   ]
+  },
   "liga-401949826": {
    "fase": "torneo-apertura",
    "fecha": "2027-02-07",
@@ -1059,6 +2130,27 @@
     "Def. y Jus.",
     "8950",
     "DYJ"
+   ]
+  },
+  "liga-401949827": {
+   "fase": "torneo-apertura",
+   "fecha": "2027-03-07",
+   "grupo": "Group A",
+   "id": "401949827",
+   "local": [
+    "Gimnasia (Mendoza)",
+    "Gimnasia (M)",
+    "11972",
+    "GMZ"
+   ],
+   "nota": "Argentine LPF",
+   "t": "liga",
+   "tramo": "",
+   "visita": [
+    "San Lorenzo",
+    "San Lorenzo",
+    "18",
+    "SLO"
    ]
   },
   "liga-401949828": {
@@ -1082,6 +2174,48 @@
     "IND"
    ]
   },
+  "liga-401949829": {
+   "fase": "torneo-apertura",
+   "fecha": "2027-03-07",
+   "grupo": "Group A",
+   "id": "401949829",
+   "local": [
+    "Boca Juniors",
+    "Boca",
+    "5",
+    "CABJ"
+   ],
+   "nota": "Argentine LPF",
+   "t": "liga",
+   "tramo": "",
+   "visita": [
+    "Newell's Old Boys",
+    "Newell's",
+    "14",
+    "NOB"
+   ]
+  },
+  "liga-401949830": {
+   "fase": "torneo-apertura",
+   "fecha": "2027-03-07",
+   "grupo": "Group A",
+   "id": "401949830",
+   "local": [
+    "Deportivo Riestra",
+    "Riestra",
+    "17702",
+    "RIE"
+   ],
+   "nota": "Argentine LPF",
+   "t": "liga",
+   "tramo": "",
+   "visita": [
+    "Vélez Sarsfield",
+    "Vélez",
+    "21",
+    "VEL"
+   ]
+  },
   "liga-401949831": {
    "fase": "torneo-apertura",
    "fecha": "2027-02-07",
@@ -1103,6 +2237,69 @@
     "GLP"
    ]
   },
+  "liga-401949832": {
+   "fase": "torneo-apertura",
+   "fecha": "2027-03-14",
+   "grupo": "Group A",
+   "id": "401949832",
+   "local": [
+    "Vélez Sarsfield",
+    "Vélez",
+    "21",
+    "VEL"
+   ],
+   "nota": "Argentine LPF",
+   "t": "liga",
+   "tramo": "",
+   "visita": [
+    "Sarmiento (Junín)",
+    "Sarmiento (J)",
+    "10158",
+    "SARM"
+   ]
+  },
+  "liga-401949835": {
+   "fase": "torneo-apertura",
+   "fecha": "2027-03-07",
+   "grupo": "Group B",
+   "id": "401949835",
+   "local": [
+    "Rosario Central",
+    "Rosario Central",
+    "17",
+    "ROS"
+   ],
+   "nota": "Argentine LPF",
+   "t": "liga",
+   "tramo": "",
+   "visita": [
+    "River Plate",
+    "River Plate",
+    "16",
+    "RIV"
+   ]
+  },
+  "liga-401949837": {
+   "fase": "torneo-apertura",
+   "fecha": "2027-03-07",
+   "grupo": "Group B",
+   "id": "401949837",
+   "local": [
+    "Racing Club",
+    "Racing",
+    "15",
+    "RAC"
+   ],
+   "nota": "Argentine LPF",
+   "t": "liga",
+   "tramo": "",
+   "visita": [
+    "Central Córdoba (Santiago del Estero)",
+    "C. Córdoba (SE)",
+    "11989",
+    "CTR"
+   ]
+  },
   "liga-401949838": {
    "fase": "torneo-apertura",
    "fecha": "2027-02-14",
@@ -1122,6 +2319,300 @@
     "Sarmiento (J)",
     "10158",
     "SARM"
+   ]
+  },
+  "liga-401949839": {
+   "fase": "torneo-apertura",
+   "fecha": "2027-03-07",
+   "grupo": "Group B",
+   "id": "401949839",
+   "local": [
+    "Atlético Tucumán",
+    "Atl Tucumán",
+    "9785",
+    "CAT"
+   ],
+   "nota": "Argentine LPF",
+   "t": "liga",
+   "tramo": "",
+   "visita": [
+    "Independiente",
+    "Independiente",
+    "11",
+    "IND"
+   ]
+  },
+  "liga-401949840": {
+   "fase": "torneo-apertura",
+   "fecha": "2027-03-14",
+   "grupo": "Group B",
+   "id": "401949840",
+   "local": [
+    "Belgrano (Córdoba)",
+    "Belgrano",
+    "4",
+    "BEL"
+   ],
+   "nota": "Argentine LPF",
+   "t": "liga",
+   "tramo": "",
+   "visita": [
+    "Gimnasia La Plata",
+    "Gimnasia LP",
+    "9",
+    "GLP"
+   ]
+  },
+  "liga-401949841": {
+   "fase": "torneo-apertura",
+   "fecha": "2027-03-14",
+   "grupo": "Group A",
+   "id": "401949841",
+   "local": [
+    "San Lorenzo",
+    "San Lorenzo",
+    "18",
+    "SLO"
+   ],
+   "nota": "Argentine LPF",
+   "t": "liga",
+   "tramo": "",
+   "visita": [
+    "Godoy Cruz Antonio Tomba",
+    "Godoy Cruz",
+    "6756",
+    "GCM"
+   ]
+  },
+  "liga-401949843": {
+   "fase": "torneo-apertura",
+   "fecha": "2027-03-14",
+   "grupo": "Group A",
+   "id": "401949843",
+   "local": [
+    "Estudiantes de La Plata",
+    "Estudiantes",
+    "8",
+    "EST"
+   ],
+   "nota": "Argentine LPF",
+   "t": "liga",
+   "tramo": "",
+   "visita": [
+    "Talleres (Córdoba)",
+    "Talleres",
+    "19",
+    "TALL"
+   ]
+  },
+  "liga-401949845": {
+   "fase": "torneo-apertura",
+   "fecha": "2027-03-21",
+   "grupo": "Group A",
+   "id": "401949845",
+   "local": [
+    "Gimnasia (Mendoza)",
+    "Gimnasia (M)",
+    "11972",
+    "GMZ"
+   ],
+   "nota": "Argentine LPF",
+   "t": "liga",
+   "tramo": "",
+   "visita": [
+    "Defensa y Justicia",
+    "Def. y Jus.",
+    "8950",
+    "DYJ"
+   ]
+  },
+  "liga-401949847": {
+   "fase": "torneo-apertura",
+   "fecha": "2027-03-21",
+   "grupo": "Group B",
+   "id": "401949847",
+   "local": [
+    "Godoy Cruz Antonio Tomba",
+    "Godoy Cruz",
+    "6756",
+    "GCM"
+   ],
+   "nota": "Argentine LPF",
+   "t": "liga",
+   "tramo": "",
+   "visita": [
+    "Barracas Central",
+    "Barracas",
+    "10060",
+    "BAR"
+   ]
+  },
+  "liga-401949848": {
+   "fase": "torneo-apertura",
+   "fecha": "2027-02-28",
+   "grupo": "Group B",
+   "id": "401949848",
+   "local": [
+    "Gimnasia La Plata",
+    "Gimnasia LP",
+    "9",
+    "GLP"
+   ],
+   "nota": "Argentine LPF",
+   "t": "liga",
+   "tramo": "",
+   "visita": [
+    "Godoy Cruz Antonio Tomba",
+    "Godoy Cruz",
+    "6756",
+    "GCM"
+   ]
+  },
+  "liga-401949849": {
+   "fase": "torneo-apertura",
+   "fecha": "2027-03-14",
+   "grupo": "Group A",
+   "id": "401949849",
+   "local": [
+    "Lanús",
+    "Lanús",
+    "12",
+    "LAN"
+   ],
+   "nota": "Argentine LPF",
+   "t": "liga",
+   "tramo": "",
+   "visita": [
+    "Boca Juniors",
+    "Boca",
+    "5",
+    "CABJ"
+   ]
+  },
+  "liga-401949850": {
+   "fase": "torneo-apertura",
+   "fecha": "2027-03-21",
+   "grupo": "Group B",
+   "id": "401949850",
+   "local": [
+    "Banfield",
+    "Banfield",
+    "235",
+    "BAN"
+   ],
+   "nota": "Argentine LPF",
+   "t": "liga",
+   "tramo": "",
+   "visita": [
+    "Independiente",
+    "Independiente",
+    "11",
+    "IND"
+   ]
+  },
+  "liga-401949853": {
+   "fase": "torneo-apertura",
+   "fecha": "2027-03-21",
+   "grupo": "Group B",
+   "id": "401949853",
+   "local": [
+    "River Plate",
+    "River Plate",
+    "16",
+    "RIV"
+   ],
+   "nota": "Argentine LPF",
+   "t": "liga",
+   "tramo": "",
+   "visita": [
+    "Unión (Santa Fe)",
+    "Unión (SF)",
+    "20",
+    "USF"
+   ]
+  },
+  "liga-401949855": {
+   "fase": "torneo-apertura",
+   "fecha": "2027-02-28",
+   "grupo": "Group A",
+   "id": "401949855",
+   "local": [
+    "Boca Juniors",
+    "Boca",
+    "5",
+    "CABJ"
+   ],
+   "nota": "Argentine LPF",
+   "t": "liga",
+   "tramo": "",
+   "visita": [
+    "Atlético Tucumán",
+    "Atl Tucumán",
+    "9785",
+    "CAT"
+   ]
+  },
+  "liga-401949860": {
+   "fase": "torneo-apertura",
+   "fecha": "2027-03-07",
+   "grupo": "Group B",
+   "id": "401949860",
+   "local": [
+    "Godoy Cruz Antonio Tomba",
+    "Godoy Cruz",
+    "6756",
+    "GCM"
+   ],
+   "nota": "Argentine LPF",
+   "t": "liga",
+   "tramo": "",
+   "visita": [
+    "Belgrano (Córdoba)",
+    "Belgrano",
+    "4",
+    "BEL"
+   ]
+  },
+  "liga-401949865": {
+   "fase": "torneo-apertura",
+   "fecha": "2027-03-21",
+   "grupo": "Group B",
+   "id": "401949865",
+   "local": [
+    "Rosario Central",
+    "Rosario Central",
+    "17",
+    "ROS"
+   ],
+   "nota": "Argentine LPF",
+   "t": "liga",
+   "tramo": "",
+   "visita": [
+    "Platense",
+    "Platense",
+    "7764",
+    "PLA"
+   ]
+  },
+  "liga-401949870": {
+   "fase": "torneo-apertura",
+   "fecha": "2027-03-21",
+   "grupo": "Group B",
+   "id": "401949870",
+   "local": [
+    "Belgrano (Córdoba)",
+    "Belgrano",
+    "4",
+    "BEL"
+   ],
+   "nota": "Argentine LPF",
+   "t": "liga",
+   "tramo": "",
+   "visita": [
+    "Talleres (Córdoba)",
+    "Talleres",
+    "19",
+    "TALL"
    ]
   },
   "liga-401949878": {
@@ -1166,6 +2657,27 @@
     "DMA"
    ]
   },
+  "liga-401949880": {
+   "fase": "torneo-apertura",
+   "fecha": "2027-03-14",
+   "grupo": "Group B",
+   "id": "401949880",
+   "local": [
+    "Deportivo Madryn",
+    "Dep. Madryn",
+    "18260",
+    "DMA"
+   ],
+   "nota": "Argentine LPF",
+   "t": "liga",
+   "tramo": "",
+   "visita": [
+    "Huracán",
+    "Huracán",
+    "10",
+    "HUR"
+   ]
+  },
   "liga-401949883": {
    "fase": "torneo-apertura",
    "fecha": "2027-02-14",
@@ -1185,6 +2697,321 @@
     "Gimnasia (M)",
     "11972",
     "GMZ"
+   ]
+  },
+  "liga-401949884": {
+   "fase": "torneo-apertura",
+   "fecha": "2027-02-21",
+   "grupo": "Group B",
+   "id": "401949884",
+   "local": [
+    "Rosario Central",
+    "Rosario Central",
+    "17",
+    "ROS"
+   ],
+   "nota": "Argentine LPF",
+   "t": "liga",
+   "tramo": "",
+   "visita": [
+    "Banfield",
+    "Banfield",
+    "235",
+    "BAN"
+   ]
+  },
+  "liga-401949886": {
+   "fase": "torneo-apertura",
+   "fecha": "2027-03-21",
+   "grupo": "Group B",
+   "id": "401949886",
+   "local": [
+    "Atlético Tucumán",
+    "Atl Tucumán",
+    "9785",
+    "CAT"
+   ],
+   "nota": "Argentine LPF",
+   "t": "liga",
+   "tramo": "",
+   "visita": [
+    "Vélez Sarsfield",
+    "Vélez",
+    "21",
+    "VEL"
+   ]
+  },
+  "liga-401949887": {
+   "fase": "torneo-apertura",
+   "fecha": "2027-03-07",
+   "grupo": "Group B",
+   "id": "401949887",
+   "local": [
+    "Gimnasia La Plata",
+    "Gimnasia LP",
+    "9",
+    "GLP"
+   ],
+   "nota": "Argentine LPF",
+   "t": "liga",
+   "tramo": "",
+   "visita": [
+    "Estudiantes de La Plata",
+    "Estudiantes",
+    "8",
+    "EST"
+   ]
+  },
+  "liga-401949892": {
+   "fase": "torneo-apertura",
+   "fecha": "2027-03-21",
+   "grupo": "Group B",
+   "id": "401949892",
+   "local": [
+    "Gimnasia La Plata",
+    "Gimnasia LP",
+    "9",
+    "GLP"
+   ],
+   "nota": "Argentine LPF",
+   "t": "liga",
+   "tramo": "",
+   "visita": [
+    "San Lorenzo",
+    "San Lorenzo",
+    "18",
+    "SLO"
+   ]
+  },
+  "liga-401949894": {
+   "fase": "torneo-apertura",
+   "fecha": "2027-03-21",
+   "grupo": "Group B",
+   "id": "401949894",
+   "local": [
+    "Tigre",
+    "Tigre",
+    "7767",
+    "TIG"
+   ],
+   "nota": "Argentine LPF",
+   "t": "liga",
+   "tramo": "",
+   "visita": [
+    "Central Córdoba (Santiago del Estero)",
+    "C. Córdoba (SE)",
+    "11989",
+    "CTR"
+   ]
+  },
+  "liga-401950025": {
+   "fase": "torneo-apertura",
+   "fecha": "2027-02-21",
+   "grupo": "Group B",
+   "id": "401950025",
+   "local": [
+    "Tigre",
+    "Tigre",
+    "7767",
+    "TIG"
+   ],
+   "nota": "Argentine LPF",
+   "t": "liga",
+   "tramo": "",
+   "visita": [
+    "Belgrano (Córdoba)",
+    "Belgrano",
+    "4",
+    "BEL"
+   ]
+  },
+  "liga-401950026": {
+   "fase": "torneo-apertura",
+   "fecha": "2027-03-07",
+   "grupo": "Group B",
+   "id": "401950026",
+   "local": [
+    "Banfield",
+    "Banfield",
+    "235",
+    "BAN"
+   ],
+   "nota": "Argentine LPF",
+   "t": "liga",
+   "tramo": "",
+   "visita": [
+    "Instituto (Córdoba)",
+    "Instituto",
+    "2975",
+    "IACC"
+   ]
+  },
+  "liga-401950029": {
+   "fase": "torneo-apertura",
+   "fecha": "2027-02-21",
+   "grupo": "Group B",
+   "id": "401950029",
+   "local": [
+    "Sarmiento (Junín)",
+    "Sarmiento (J)",
+    "10158",
+    "SARM"
+   ],
+   "nota": "Argentine LPF",
+   "t": "liga",
+   "tramo": "",
+   "visita": [
+    "Boca Juniors",
+    "Boca",
+    "5",
+    "CABJ"
+   ]
+  },
+  "liga-401950030": {
+   "fase": "torneo-apertura",
+   "fecha": "2027-02-21",
+   "grupo": "Group A",
+   "id": "401950030",
+   "local": [
+    "Talleres (Córdoba)",
+    "Talleres",
+    "19",
+    "TALL"
+   ],
+   "nota": "Argentine LPF",
+   "t": "liga",
+   "tramo": "",
+   "visita": [
+    "Vélez Sarsfield",
+    "Vélez",
+    "21",
+    "VEL"
+   ]
+  },
+  "liga-401950032": {
+   "fase": "torneo-apertura",
+   "fecha": "2027-02-28",
+   "grupo": "Group A",
+   "id": "401950032",
+   "local": [
+    "Platense",
+    "Platense",
+    "7764",
+    "PLA"
+   ],
+   "nota": "Argentine LPF",
+   "t": "liga",
+   "tramo": "",
+   "visita": [
+    "Deportivo Riestra",
+    "Riestra",
+    "17702",
+    "RIE"
+   ]
+  },
+  "liga-401950034": {
+   "fase": "torneo-apertura",
+   "fecha": "2027-02-28",
+   "grupo": "Group A",
+   "id": "401950034",
+   "local": [
+    "Instituto (Córdoba)",
+    "Instituto",
+    "2975",
+    "IACC"
+   ],
+   "nota": "Argentine LPF",
+   "t": "liga",
+   "tramo": "",
+   "visita": [
+    "Rosario Central",
+    "Rosario Central",
+    "17",
+    "ROS"
+   ]
+  },
+  "liga-401950035": {
+   "fase": "torneo-apertura",
+   "fecha": "2027-03-14",
+   "grupo": "Group A",
+   "id": "401950035",
+   "local": [
+    "Central Córdoba (Santiago del Estero)",
+    "C. Córdoba (SE)",
+    "11989",
+    "CTR"
+   ],
+   "nota": "Argentine LPF",
+   "t": "liga",
+   "tramo": "",
+   "visita": [
+    "Argentinos Juniors",
+    "Argentinos",
+    "3",
+    "ARGJ"
+   ]
+  },
+  "liga-401950036": {
+   "fase": "torneo-apertura",
+   "fecha": "2027-03-14",
+   "grupo": "Group A",
+   "id": "401950036",
+   "local": [
+    "Independiente",
+    "Independiente",
+    "11",
+    "IND"
+   ],
+   "nota": "Argentine LPF",
+   "t": "liga",
+   "tramo": "",
+   "visita": [
+    "Rosario Central",
+    "Rosario Central",
+    "17",
+    "ROS"
+   ]
+  },
+  "liga-401950040": {
+   "fase": "torneo-apertura",
+   "fecha": "2027-03-14",
+   "grupo": "Group A",
+   "id": "401950040",
+   "local": [
+    "Platense",
+    "Platense",
+    "7764",
+    "PLA"
+   ],
+   "nota": "Argentine LPF",
+   "t": "liga",
+   "tramo": "",
+   "visita": [
+    "Atlético Tucumán",
+    "Atl Tucumán",
+    "9785",
+    "CAT"
+   ]
+  },
+  "liga-401950043": {
+   "fase": "torneo-apertura",
+   "fecha": "2027-03-21",
+   "grupo": "Group B",
+   "id": "401950043",
+   "local": [
+    "Huracán",
+    "Huracán",
+    "10",
+    "HUR"
+   ],
+   "nota": "Argentine LPF",
+   "t": "liga",
+   "tramo": "",
+   "visita": [
+    "Estudiantes de La Plata",
+    "Estudiantes",
+    "8",
+    "EST"
    ]
   },
   "liga-401950048": {
@@ -1229,6 +3056,174 @@
     "CTR"
    ]
   },
+  "liga-401950050": {
+   "fase": "torneo-apertura",
+   "fecha": "2027-02-21",
+   "grupo": "Group A",
+   "id": "401950050",
+   "local": [
+    "Lanús",
+    "Lanús",
+    "12",
+    "LAN"
+   ],
+   "nota": "Argentine LPF",
+   "t": "liga",
+   "tramo": "",
+   "visita": [
+    "Newell's Old Boys",
+    "Newell's",
+    "14",
+    "NOB"
+   ]
+  },
+  "liga-401950051": {
+   "fase": "torneo-apertura",
+   "fecha": "2027-02-21",
+   "grupo": "Group A",
+   "id": "401950051",
+   "local": [
+    "Estudiantes de La Plata",
+    "Estudiantes",
+    "8",
+    "EST"
+   ],
+   "nota": "Argentine LPF",
+   "t": "liga",
+   "tramo": "",
+   "visita": [
+    "Independiente Rivadavia",
+    "Ind. Rivadavia",
+    "9744",
+    "RIV"
+   ]
+  },
+  "liga-401950052": {
+   "fase": "torneo-apertura",
+   "fecha": "2027-03-07",
+   "grupo": "Group B",
+   "id": "401950052",
+   "local": [
+    "Huracán",
+    "Huracán",
+    "10",
+    "HUR"
+   ],
+   "nota": "Argentine LPF",
+   "t": "liga",
+   "tramo": "",
+   "visita": [
+    "Independiente Rivadavia",
+    "Ind. Rivadavia",
+    "9744",
+    "RIV"
+   ]
+  },
+  "liga-401950053": {
+   "fase": "torneo-apertura",
+   "fecha": "2027-03-21",
+   "grupo": "Group A",
+   "id": "401950053",
+   "local": [
+    "Deportivo Riestra",
+    "Riestra",
+    "17702",
+    "RIE"
+   ],
+   "nota": "Argentine LPF",
+   "t": "liga",
+   "tramo": "",
+   "visita": [
+    "Deportivo Madryn",
+    "Dep. Madryn",
+    "18260",
+    "DMA"
+   ]
+  },
+  "liga-401950058": {
+   "fase": "torneo-apertura",
+   "fecha": "2027-02-21",
+   "grupo": "Group B",
+   "id": "401950058",
+   "local": [
+    "Godoy Cruz Antonio Tomba",
+    "Godoy Cruz",
+    "6756",
+    "GCM"
+   ],
+   "nota": "Argentine LPF",
+   "t": "liga",
+   "tramo": "",
+   "visita": [
+    "Deportivo Madryn",
+    "Dep. Madryn",
+    "18260",
+    "DMA"
+   ]
+  },
+  "liga-401950061": {
+   "fase": "torneo-apertura",
+   "fecha": "2027-02-28",
+   "grupo": "Group B",
+   "id": "401950061",
+   "local": [
+    "Independiente Rivadavia",
+    "Ind. Rivadavia",
+    "9744",
+    "RIV"
+   ],
+   "nota": "Argentine LPF",
+   "t": "liga",
+   "tramo": "",
+   "visita": [
+    "Talleres (Córdoba)",
+    "Talleres",
+    "19",
+    "TALL"
+   ]
+  },
+  "liga-401950062": {
+   "fase": "torneo-apertura",
+   "fecha": "2027-02-28",
+   "grupo": "Group A",
+   "id": "401950062",
+   "local": [
+    "Deportivo Madryn",
+    "Dep. Madryn",
+    "18260",
+    "DMA"
+   ],
+   "nota": "Argentine LPF",
+   "t": "liga",
+   "tramo": "",
+   "visita": [
+    "Estudiantes de La Plata",
+    "Estudiantes",
+    "8",
+    "EST"
+   ]
+  },
+  "liga-401950063": {
+   "fase": "torneo-apertura",
+   "fecha": "2027-03-07",
+   "grupo": "Group A",
+   "id": "401950063",
+   "local": [
+    "Talleres (Córdoba)",
+    "Talleres",
+    "19",
+    "TALL"
+   ],
+   "nota": "Argentine LPF",
+   "t": "liga",
+   "tramo": "",
+   "visita": [
+    "Deportivo Madryn",
+    "Dep. Madryn",
+    "18260",
+    "DMA"
+   ]
+  },
   "liga-401950066": {
    "fase": "torneo-apertura",
    "fecha": "2027-01-31",
@@ -1250,6 +3245,111 @@
     "DMA"
    ]
   },
+  "liga-401950067": {
+   "fase": "torneo-apertura",
+   "fecha": "2027-02-28",
+   "grupo": "Group A",
+   "id": "401950067",
+   "local": [
+    "Lanús",
+    "Lanús",
+    "12",
+    "LAN"
+   ],
+   "nota": "Argentine LPF",
+   "t": "liga",
+   "tramo": "",
+   "visita": [
+    "Banfield",
+    "Banfield",
+    "235",
+    "BAN"
+   ]
+  },
+  "liga-401950068": {
+   "fase": "torneo-apertura",
+   "fecha": "2027-03-14",
+   "grupo": "Group B",
+   "id": "401950068",
+   "local": [
+    "Barracas Central",
+    "Barracas",
+    "10060",
+    "BAR"
+   ],
+   "nota": "Argentine LPF",
+   "t": "liga",
+   "tramo": "",
+   "visita": [
+    "Gimnasia (Mendoza)",
+    "Gimnasia (M)",
+    "11972",
+    "GMZ"
+   ]
+  },
+  "liga-401950070": {
+   "fase": "torneo-apertura",
+   "fecha": "2027-03-14",
+   "grupo": "Group B",
+   "id": "401950070",
+   "local": [
+    "River Plate",
+    "River Plate",
+    "16",
+    "RIV"
+   ],
+   "nota": "Argentine LPF",
+   "t": "liga",
+   "tramo": "",
+   "visita": [
+    "Banfield",
+    "Banfield",
+    "235",
+    "BAN"
+   ]
+  },
+  "liga-401950072": {
+   "fase": "torneo-apertura",
+   "fecha": "2027-03-07",
+   "grupo": "Group B",
+   "id": "401950072",
+   "local": [
+    "Tigre",
+    "Tigre",
+    "7767",
+    "TIG"
+   ],
+   "nota": "Argentine LPF",
+   "t": "liga",
+   "tramo": "",
+   "visita": [
+    "Barracas Central",
+    "Barracas",
+    "10060",
+    "BAR"
+   ]
+  },
+  "liga-401950073": {
+   "fase": "torneo-apertura",
+   "fecha": "2027-03-21",
+   "grupo": "Group B",
+   "id": "401950073",
+   "local": [
+    "Racing Club",
+    "Racing",
+    "15",
+    "RAC"
+   ],
+   "nota": "Argentine LPF",
+   "t": "liga",
+   "tramo": "",
+   "visita": [
+    "Lanús",
+    "Lanús",
+    "12",
+    "LAN"
+   ]
+  },
   "liga-401950074": {
    "fase": "torneo-apertura",
    "fecha": "2027-02-14",
@@ -1269,6 +3369,153 @@
     "Estudiantes",
     "8",
     "EST"
+   ]
+  },
+  "liga-401950076": {
+   "fase": "torneo-apertura",
+   "fecha": "2027-03-14",
+   "grupo": "Group B",
+   "id": "401950076",
+   "local": [
+    "Independiente Rivadavia",
+    "Ind. Rivadavia",
+    "9744",
+    "RIV"
+   ],
+   "nota": "Argentine LPF",
+   "t": "liga",
+   "tramo": "",
+   "visita": [
+    "Deportivo Riestra",
+    "Riestra",
+    "17702",
+    "RIE"
+   ]
+  },
+  "liga-401950078": {
+   "fase": "torneo-apertura",
+   "fecha": "2027-03-07",
+   "grupo": "Group B",
+   "id": "401950078",
+   "local": [
+    "Sarmiento (Junín)",
+    "Sarmiento (J)",
+    "10158",
+    "SARM"
+   ],
+   "nota": "Argentine LPF",
+   "t": "liga",
+   "tramo": "",
+   "visita": [
+    "Platense",
+    "Platense",
+    "7764",
+    "PLA"
+   ]
+  },
+  "liga-401950079": {
+   "fase": "torneo-apertura",
+   "fecha": "2027-02-21",
+   "grupo": "Group B",
+   "id": "401950079",
+   "local": [
+    "River Plate",
+    "River Plate",
+    "16",
+    "RIV"
+   ],
+   "nota": "Argentine LPF",
+   "t": "liga",
+   "tramo": "",
+   "visita": [
+    "Defensa y Justicia",
+    "Def. y Jus.",
+    "8950",
+    "DYJ"
+   ]
+  },
+  "liga-401950082": {
+   "fase": "torneo-apertura",
+   "fecha": "2027-03-14",
+   "grupo": "Group A",
+   "id": "401950082",
+   "local": [
+    "Defensa y Justicia",
+    "Def. y Jus.",
+    "8950",
+    "DYJ"
+   ],
+   "nota": "Argentine LPF",
+   "t": "liga",
+   "tramo": "",
+   "visita": [
+    "Tigre",
+    "Tigre",
+    "7767",
+    "TIG"
+   ]
+  },
+  "liga-401950083": {
+   "fase": "torneo-apertura",
+   "fecha": "2027-02-28",
+   "grupo": "Group A",
+   "id": "401950083",
+   "local": [
+    "San Lorenzo",
+    "San Lorenzo",
+    "18",
+    "SLO"
+   ],
+   "nota": "Argentine LPF",
+   "t": "liga",
+   "tramo": "",
+   "visita": [
+    "Tigre",
+    "Tigre",
+    "7767",
+    "TIG"
+   ]
+  },
+  "liga-401950087": {
+   "fase": "torneo-apertura",
+   "fecha": "2027-03-14",
+   "grupo": "Group A",
+   "id": "401950087",
+   "local": [
+    "Newell's Old Boys",
+    "Newell's",
+    "14",
+    "NOB"
+   ],
+   "nota": "Argentine LPF",
+   "t": "liga",
+   "tramo": "",
+   "visita": [
+    "Racing Club",
+    "Racing",
+    "15",
+    "RAC"
+   ]
+  },
+  "liga-401950090": {
+   "fase": "torneo-apertura",
+   "fecha": "2027-03-14",
+   "grupo": "Group A",
+   "id": "401950090",
+   "local": [
+    "Unión (Santa Fe)",
+    "Unión (SF)",
+    "20",
+    "USF"
+   ],
+   "nota": "Argentine LPF",
+   "t": "liga",
+   "tramo": "",
+   "visita": [
+    "Instituto (Córdoba)",
+    "Instituto",
+    "2975",
+    "IACC"
    ]
   }
  },
