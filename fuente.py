@@ -2,6 +2,7 @@
 from concurrent.futures import ThreadPoolExecutor
 from datetime import date, datetime, timedelta
 from pathlib import Path
+from urllib.error import HTTPError
 from urllib.parse import urlencode
 from urllib.request import Request, urlopen
 from zoneinfo import ZoneInfo
@@ -24,8 +25,16 @@ INICIO, FIN = date(ANIO, 1, 1), date(ANIO, 12, 31)
 
 
 def consultar(codigo, desde, hasta):
+    if (hasta-desde).days >= 21:
+        eventos = {}
+        while desde <= hasta:
+            limite = min(hasta, desde + timedelta(days=20))
+            for ev in consultar(codigo, desde, limite):
+                eventos[str(ev["id"])] = ev
+            desde = limite + timedelta(days=1)
+        return list(eventos.values())
     slug = TORNEOS[codigo]
-    params = urlencode({"dates": f"{desde:%Y%m%d}-{hasta:%Y%m%d}", "limit": 1000})
+    params = urlencode({"dates": f"{desde:%Y%m%d}-{hasta:%Y%m%d}", "limit": 160})
     req = Request(f"{ORIGEN}/{slug}/scoreboard?{params}", headers={
         "Accept": "application/json", "User-Agent": "LigaCopas2027/1.0 (marcadores deportivos)"})
     for intento in range(3):
@@ -41,7 +50,7 @@ def consultar(codigo, desde, hasta):
                 raise ValueError("Falta la identidad del torneo")
             return datos["events"]
         except (OSError, ValueError) as e:
-            if intento == 2:
+            if intento == 2 or (isinstance(e, HTTPError) and e.code < 500):
                 raise
             time.sleep(1 + intento * 2)
 
@@ -112,11 +121,22 @@ def resumir(codigo, ev, hoy, anio=ANIO):
     return p
 
 
+def criterio_error(e):
+    return "HTTP " + str(e.code) if isinstance(e, HTTPError) else type(e).__name__
+
+
 def historial(codigo):
     """Prueba de lectura por torneo con partidos anteriores, sin mezclarlos con 2027."""
     año = 2025
     try:
-        evs = consultar(codigo, date(año,1,1), date(año,12,31))
+        muestras = {"liga": [(2,1), (5,12), (11,22)], "ca": [(2,1), (8,1), (10,27)],
+                    "lib": [(2,1), (2,22), (4,1), (8,10), (11,15)],
+                    "sud": [(3,1), (4,1), (7,10), (8,10), (11,10)],
+                    "sa": [(9,1), (5,1)], "si": [(7,1)]}
+        evs = []
+        for m,dia in muestras[codigo]:
+            inicio = date(año,m,dia)
+            evs.extend(consultar(codigo,inicio,inicio+timedelta(days=20)))
         tipos, total, tandas = {}, 0, 0
         for ev in evs:
             try:
@@ -130,7 +150,7 @@ def historial(codigo):
             tipos.setdefault(p["fase"], (p["nota"], p["grupo"], p["tramo"]))
         return f"{codigo} | {len(evs)} consultados, {total} finales, {tandas} por penales | {str(tipos)[:1300]}"
     except Exception as e:
-        return f"{codigo} | Sin acceso al histórico ({type(e).__name__})"
+        return f"{codigo} | Sin acceso al histórico ({criterio_error(e)})"
 
 
 def cargar(ruta=ARCHIVO):
@@ -144,19 +164,17 @@ def cargar(ruta=ARCHIVO):
 
 def ventana(codigo, hoy, completa):
     desde, hasta = max(INICIO, hoy - timedelta(days=6)), min(FIN, hoy + timedelta(days=12))
-    if completa:
-        desde, hasta = INICIO, FIN
-    if hoy < INICIO or hoy > FIN or codigo in ("sa", "si"):
-        desde, hasta = INICIO, FIN
+    if completa or hoy < INICIO or hoy > FIN:
+        desde, hasta = INICIO, min(FIN, max(hoy, INICIO) + timedelta(days=63))
     try:
         eventos = consultar(codigo, desde, hasta)
-        if completa and codigo not in ("sa", "si") and hoy >= INICIO and hoy <= FIN:
+        if completa and hoy >= INICIO and hoy <= FIN and not eventos:
             # Una respuesta anual puede estar truncada. Cubrir siempre el tramo en curso.
             recientes = consultar(codigo, max(INICIO, hoy - timedelta(days=6)), min(FIN, hoy + timedelta(days=12)))
             eventos = list({str(x["id"]): x for x in eventos + recientes}.values())
         return codigo, eventos, None
     except Exception as e:
-        return codigo, [], type(e).__name__
+        return codigo, [], criterio_error(e)
 
 
 def actualizar(ahora, ruta=ARCHIVO, consultar_tramo=ventana, forzar=False):
@@ -228,6 +246,21 @@ if __name__ == "__main__":
             detalle = list(pool.map(historial, TORNEOS))
         for linea in detalle:
             print(linea)
+        for lugar, url in [
+            ("ESPN del día", ORIGEN+"/arg.1/scoreboard"),
+            ("Promiedos del día","https://api.promiedos.com.ar/games/today"),
+            ("FotMob por jornada","https://www.fotmob.com/api/data/matches?date=20250402&timezone=UTC"),
+        ]:
+            try:
+                with urlopen(Request(url,headers={"Accept": "application/json"}),timeout=10) as r:
+                    val=json.loads(r.read(8_000_000))
+                print(lugar, "campos", list(val)[:6])
+                if isinstance(val.get("leagues"), list) and val["leagues"]:
+                    liga=next((v for v in val["leagues"] if any(z in str(v.get('name','')).lower() for z in ('libertad','sudamericana','argenti'))),val["leagues"][0])
+                    juego=(liga.get("games") or liga.get("matches") or [{}])[0]
+                    print(lugar, texto(liga.get("name")), list(juego)[:34])
+            except Exception as e:
+                print(lugar, criterio_error(e))
     actualizar(datetime.now(ARG), forzar=args.control)
     datos = cargar()
     if os.getenv("GITHUB_STEP_SUMMARY"):
