@@ -1,4 +1,5 @@
 """Corte de marcadores de Liga y Copas 2027. No depende de Streamlit ni de una sesión."""
+
 from concurrent.futures import ThreadPoolExecutor
 from datetime import date, datetime, timedelta
 from pathlib import Path
@@ -16,8 +17,11 @@ ARG = ZoneInfo("America/Argentina/Buenos_Aires")
 ANIO = 2027
 ORIGEN = "https://site.api.espn.com/apis/site/v2/sports/soccer"
 TORNEOS = {
-    "liga": "arg.1", "ca": "arg.copa", "lib": "conmebol.libertadores",
-    "sud": "conmebol.sudamericana", "sa": "arg.supercopa",
+    "liga": "arg.1",
+    "ca": "arg.copa",
+    "lib": "conmebol.libertadores",
+    "sud": "conmebol.sudamericana",
+    "sa": "arg.supercopa",
     "si": "arg.supercopa.internacional",
 }
 ARCHIVO = Path(__file__).resolve().with_name("marcadores_2027.json")
@@ -27,8 +31,13 @@ INICIO, FIN = date(ANIO, 1, 1), date(ANIO, 12, 31)
 def jornada(codigo, dia=None):
     slug = TORNEOS[codigo]
     params = "?" + urlencode({"dates": f"{dia:%Y%m%d}"}) if dia else ""
-    req = Request(f"{ORIGEN}/{slug}/scoreboard{params}", headers={
-        "Accept": "application/json", "User-Agent": "LigaCopas2027/1.0 (marcadores deportivos)"})
+    req = Request(
+        f"{ORIGEN}/{slug}/scoreboard{params}",
+        headers={
+            "Accept": "application/json",
+            "User-Agent": "LigaCopas2027/1.0 (marcadores deportivos)",
+        },
+    )
     for intento in range(3):
         try:
             with urlopen(req, timeout=12) as r:
@@ -48,8 +57,12 @@ def jornada(codigo, dia=None):
 
 
 def calendario(respuesta):
-    return {date.fromisoformat(s[:10]) for liga in respuesta.get("leagues", [])
-            for s in liga.get("calendar", []) if isinstance(s,str) and re.match(r"^\d{4}-\d{2}-\d{2}",s)}
+    return {
+        date.fromisoformat(s[:10])
+        for liga in respuesta.get("leagues", [])
+        for s in liga.get("calendar", [])
+        if isinstance(s, str) and re.match(r"^\d{4}-\d{2}-\d{2}", s)
+    }
 
 
 def texto(s):
@@ -90,9 +103,15 @@ def resumir(codigo, ev, hoy, anio=ANIO):
     nombre = estado.get("name", "")
     if re.search("CANCEL|ABANDON|SUSPEN|POSTPON|AWARD|FORFEIT|DELAY|INTERRUPT", nombre):
         return
-    cerrado = (estado.get("completed") is True and estado.get("state") == "post"
-               and (nombre in {"STATUS_FULL_TIME", "STATUS_END_OF_REGULATION"}
-                    or re.fullmatch(r"STATUS_FINAL(?:_PEN|_AET|_ET|_OT)?", nombre)) and fecha <= hoy)
+    cerrado = (
+        estado.get("completed") is True
+        and estado.get("state") == "post"
+        and (
+            nombre in {"STATUS_FULL_TIME", "STATUS_END_OF_REGULATION"}
+            or re.fullmatch(r"STATUS_FINAL(?:_PEN|_AET|_ET|_OT)?", nombre)
+        )
+        and fecha <= hoy
+    )
     if not cerrado and estado.get("state") not in ("pre", "in"):
         return
     # Los fixtures de las copas permiten conocer los grupos y los cruces antes del primer gol.
@@ -101,9 +120,20 @@ def resumir(codigo, ev, hoy, anio=ANIO):
         grupo = grupo[0] if grupo else {}
     if isinstance(grupo, dict):
         grupo = grupo.get("name") or grupo.get("shortName") or grupo.get("abbreviation")
-    p = dict(t=codigo, id=evento, fecha=fecha.isoformat(), fase=texto(temporada.get("slug")),
-             nota=texto(c.get("altGameNote")), grupo=texto(grupo),
-             tramo=texto(c.get("leg") or ev.get("leg")), local=ficha(l), visita=ficha(v))
+    tramo = c.get("leg") or ev.get("leg")
+    if isinstance(tramo, dict):
+        tramo = tramo.get("value") or tramo.get("displayValue")
+    p = dict(
+        t=codigo,
+        id=evento,
+        fecha=fecha.isoformat(),
+        fase=texto(temporada.get("slug")),
+        nota=texto(c.get("altGameNote")),
+        grupo=texto(grupo),
+        tramo=texto(tramo),
+        local=ficha(l),
+        visita=ficha(v),
+    )
     if p["local"][2] == p["visita"][2]:
         raise ValueError("Mismo equipo")
     if not cerrado:
@@ -120,7 +150,7 @@ def resumir(codigo, ev, hoy, anio=ANIO):
 
 def criterio_error(e):
     if isinstance(e, HTTPError):
-        return "HTTP " + str(e.code) + " " + texto(e.read(110).decode("utf8","replace"))
+        return "HTTP " + str(e.code)
     return type(e).__name__ + " " + texto(e)
 
 
@@ -128,17 +158,21 @@ def historial(codigo):
     """Prueba de lectura por torneo con partidos anteriores, sin mezclarlos con 2027."""
     año = 2025
     try:
-        muestras = {"liga": [(2,2), (5,11), (5,18), (5,25), (6,1), (12,13)],
-                    "ca": [(3,19), (11,5)], "lib": [(2,5), (2,19), (3,5), (4,2), (8,13), (11,29)],
-                    "sud": [(3,5), (4,2), (7,16), (8,13), (11,22)],
-                    "sa": [(9,6)], "si": [(7,8)]}
+        muestras = {
+            "liga": [(2, 2), (5, 11), (5, 18), (5, 25), (6, 1), (12, 13)],
+            "ca": [(3, 19), (11, 5)],
+            "lib": [(2, 5), (2, 19), (3, 5), (4, 2), (8, 13), (11, 29)],
+            "sud": [(3, 5), (4, 2), (7, 16), (8, 13), (11, 22)],
+            "sa": [(9, 6)],
+            "si": [(7, 8)],
+        }
         evs = []
-        for m,dia in muestras[codigo]:
-            evs.extend(jornada(codigo, date(año,m,dia))["events"])
+        for m, dia in muestras[codigo]:
+            evs.extend(jornada(codigo, date(año, m, dia))["events"])
         tipos, total, tandas = {}, 0, 0
         for ev in evs:
             try:
-                p = resumir(codigo, ev, date(año,12,31), año)
+                p = resumir(codigo, ev, date(año, 12, 31), año)
             except (TypeError, KeyError, IndexError, AttributeError, ValueError):
                 continue
             if not p or "g" not in p:
@@ -155,27 +189,48 @@ def cargar(ruta=ARCHIVO):
     if not ruta.exists():
         return {"anio": ANIO, "version": 1, "partidos": {}, "control": {}}
     datos = json.loads(ruta.read_text("utf-8"))
-    if datos.get("anio") != ANIO or datos.get("version") != 1 or not isinstance(datos.get("partidos"), dict):
+    if (
+        datos.get("anio") != ANIO
+        or datos.get("version") != 1
+        or not isinstance(datos.get("partidos"), dict)
+    ):
         raise ValueError("El corte anterior no es compatible. Se conserva en el repositorio.")
     return datos
 
 
 def ventana(codigo, hoy, completa):
-    try:
-        hoy_consulta = min(FIN, max(INICIO, hoy))
-        datos = jornada(codigo, hoy_consulta)
-        eventos = {str(ev["id"]):ev for ev in datos["events"]}
-        agenda = calendario(datos)
-        dias = {hoy_consulta - timedelta(days=1)}
-        if completa:
-            # Revisión de partidos anteriores y fixture futuro según el calendario de la competencia.
-            dias.update(d for d in agenda if hoy_consulta - timedelta(days=8) <= d <= hoy_consulta + timedelta(days=49))
-        for d in sorted(dias):
-            if d != hoy_consulta and INICIO <= d <= FIN:
-                eventos.update({str(e["id"]): e for e in jornada(codigo,d)["events"]})
-        return codigo, list(eventos.values()), None
-    except Exception as e:
-        return codigo, [], criterio_error(e)
+    eventos, agenda, errores = {}, set(), []
+    dia = max(INICIO, min(hoy, FIN))
+
+    def obtener(que_dia):
+        try:
+            resp = jornada(codigo, que_dia)
+            eventos.update({str(e["id"]): e for e in resp["events"]})
+            agenda.update(calendario(resp))
+        except Exception as e:
+            errores.append(criterio_error(e))
+
+    obtener(dia)
+    if completa and not errores:
+        # La agenda de una copa puede aparecer recién en su próxima jornada.
+        obtener(None)
+    if errores and not eventos and not agenda:
+        return codigo, [], errores[0]
+    dias = {dia - timedelta(days=1)}
+    if completa:
+        # Se recuperan reprogramados, todos los grupos y una parte rotativa del año.
+        dias.update(
+            d
+            for d in agenda
+            if dia - timedelta(days=10) <= d <= dia + timedelta(days=85)
+            or (d < dia and (dia - d).days % 14 == 0)
+        )
+    for d in sorted(dias, key=lambda f: abs((f - dia).days)):
+        if d != dia and INICIO <= d <= FIN:
+            obtener(d)
+            if len(errores) >= 3:
+                break
+    return codigo, list(eventos.values()), (errores[0] if errores else None)
 
 
 def actualizar(ahora, ruta=ARCHIVO, consultar_tramo=ventana, forzar=False):
@@ -188,13 +243,16 @@ def actualizar(ahora, ruta=ARCHIVO, consultar_tramo=ventana, forzar=False):
     juegos = corte["partidos"]
     antes = json.dumps(juegos, sort_keys=True)
     observaciones, fallos = [], []
+    disponibles = 0
     with ThreadPoolExecutor(max_workers=3) as pool:
         respuestas = pool.map(lambda c: consultar_tramo(c, hoy, completa), TORNEOS)
         for codigo, eventos, error in respuestas:
             if error:
                 fallos.append(codigo)
                 observaciones.append(f"{codigo} | {error}. Se mantienen los resultados previos.")
-                continue
+                if not eventos:
+                    continue
+            disponibles += 1
             descartados = 0
             for ev in eventos:
                 try:
@@ -216,19 +274,27 @@ def actualizar(ahora, ruta=ARCHIVO, consultar_tramo=ventana, forzar=False):
                         continue
                 juegos[k] = p
             de_copa = [p for p in juegos.values() if p["t"] == codigo]
-            observaciones.append(f'{codigo} | {len(eventos)} consultados, {len(de_copa)} registrados, '
-                                 f'{sum("g" in p for p in de_copa)} finales, {descartados} para revisar')
+            observaciones.append(
+                f"{codigo} | {len(eventos)} consultados, {len(de_copa)} registrados, "
+                f'{sum("g" in p for p in de_copa)} finales, {descartados} para revisar'
+            )
             corte["control"][codigo] = str(hoy)
     for obs in observaciones:
         print(obs)
-    if len(fallos) == len(TORNEOS):
+    if not disponibles:
         raise RuntimeError("No respondió ninguna fuente. Se conserva el archivo anterior.")
     if fallos:
         print("::warning::Consulta incompleta en " + ", ".join(fallos))
-    if (antes != json.dumps(juegos, sort_keys=True) or corte.get("barrido") != str(hoy)
-            or corte.get("sin_acceso") != fallos):
-        corte.update(barrido=str(hoy), sin_acceso=fallos,
-                     guardado=ahora.astimezone(ARG).isoformat(timespec="seconds"))
+    if (
+        antes != json.dumps(juegos, sort_keys=True)
+        or corte.get("barrido") != str(hoy)
+        or corte.get("sin_acceso") != fallos
+    ):
+        corte.update(
+            barrido=str(hoy),
+            sin_acceso=fallos,
+            guardado=ahora.astimezone(ARG).isoformat(timespec="seconds"),
+        )
         tmp = ruta.with_suffix(".tmp")
         tmp.write_text(json.dumps(corte, ensure_ascii=False, sort_keys=True, indent=1) + "\n", "utf8")
         tmp.replace(ruta)
@@ -251,17 +317,22 @@ if __name__ == "__main__":
     datos = cargar()
     if os.getenv("GITHUB_STEP_SUMMARY"):
         with open(os.environ["GITHUB_STEP_SUMMARY"], "a", encoding="utf8") as out:
-            print("## Resultados 2027\n", datetime.now(ARG).isoformat(timespec="minutes"), "\n",file=out)
+            print(
+                "## Resultados 2027\n", datetime.now(ARG).isoformat(timespec="minutes"), "\n", file=out
+            )
             for codigo, slug in TORNEOS.items():
                 partidos = [p for p in datos["partidos"].values() if p["t"] == codigo]
-                print(f'- {slug} · {len(partidos)} registrados · {sum("g" in p for p in partidos)} finales · '
-                      f'{"sin acceso" if codigo in datos.get("sin_acceso", []) else "consulta correcta"}',file=out)
+                print(
+                    f'- {slug} · {len(partidos)} registrados · {sum("g" in p for p in partidos)} finales · '
+                    f'{"sin acceso" if codigo in datos.get("sin_acceso", []) else "consulta correcta"}',
+                    file=out,
+                )
             if detalle:
-                print("\n### Control histórico de 2025 sin publicar esos marcadores\n",file=out)
+                print("\n### Control histórico de 2025 sin publicar esos marcadores\n", file=out)
                 for texto_control in detalle:
-                    print("    "+texto_control,file=out)
-                print("\n### Identificación de equipos 2027\n",file=out)
+                    print("    " + texto_control, file=out)
+                print("\n### Identificación de equipos 2027\n", file=out)
                 for codigo in TORNEOS:
                     todos = [p for p in datos["partidos"].values() if p["t"] == codigo]
-                    nombres = {q[k][0] for q in todos for k in ["local","visita"]}
-                    print("    "+codigo+" "+str(sorted(nombres)),file=out)
+                    nombres = {q[k][0] for q in todos for k in ["local", "visita"]}
+                    print("    " + codigo + " " + str(sorted(nombres)), file=out)
