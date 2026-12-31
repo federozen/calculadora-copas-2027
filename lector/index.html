@@ -2106,7 +2106,67 @@ INCLUDING ANY GENERAL, SPECIAL, INDIRECT, INCIDENTAL, OR CONSEQUENTIAL
 DAMAGES, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING
 FROM, OUT OF THE USE OR INABILITY TO USE THE FONT SOFTWARE OR FROM
 OTHER DEALINGS IN THE FONT SOFTWARE.
- */</style>
+ *//* Jornada real */
+.jd-accesos,.jd-select,.jd-top,.jd-hora{display:flex;gap:12px;align-items:center;flex-wrap:wrap}
+.jd-accesos .px-btn{flex:1;gap:10px}
+.jd-hora,.jd-select{color:var(--suave);font-size:.94rem;line-height:1.4}
+.jd-select select{flex:1 1 240px;min-width:0;max-width:100%}
+.jd-luz{display:inline-block;vertical-align:middle;width:9px;height:9px;border-radius:50%;background:var(--suave);flex:none}
+.jd-pulso{background:#eb4541;box-shadow:0 0 0 4px #eb45411a}
+.jd-grid,.jd-doble,.jd-tres,.jd-lista{display:grid;gap:14px;min-width:0}
+.jd-grid,.jd-doble{grid-template-columns:repeat(2,minmax(0,1fr))}
+.jd-tres{grid-template-columns:repeat(3,minmax(0,1fr))}
+.jd-tres>div,.jd-mini,.jd-cuenta,.jd-details{padding:17px;background:var(--papel);border-radius:14px;border:1px solid var(--linea);min-width:0}
+.jd-tres>div{border-top:4px solid #67b26c}
+.jd-tres>div:nth-child(2){border-color:var(--linea);border-top-color:#e67760}
+.jd-tres>div:nth-child(3){border-color:var(--linea);border-top-color:#e1b84b}
+.jd-tres b{display:block;font-size:2rem;line-height:1.1;margin-top:5px}
+.jd-tres p,.jd-llave{line-height:1.45;margin:10px 0 0}
+.jd-top{justify-content:space-between;font-size:.94rem;gap:6px}
+.jd-top small{font-weight:650}
+.jd-top b{font-size:.89rem}
+.jd-rivales{margin:14px 0 4px;display:grid;grid-template-columns:minmax(0,1fr) 86px minmax(0,1fr);align-items:center;gap:3px}
+.jd-rivales>.px-club{white-space:normal;line-height:1.24;overflow-wrap:anywhere}
+.jd-rivales>.px-club:first-child{flex-direction:row-reverse;text-align:right}
+.jd-rivales>b{display:block;text-align:center;font-size:1.32rem;font-variant-numeric:tabular-nums;white-space:nowrap}
+.jd-ahora .jd-rivales>b{background:var(--lima);color:#14221c;border-radius:9px;padding:7px 0}
+.jd-global{margin:8px 0 0;text-align:center;color:var(--suave);font-weight:600;font-size:.94rem}
+.jd-llave{color:var(--claro);border-top:1px solid var(--linea);padding-top:12px;text-align:center}
+.jd-doble{margin-top:18px}
+.jd-doble>.jd-cuenta:only-child{grid-column:1/-1}
+.jd-cuenta{background:var(--sec)}
+.jd-cuenta .px-help{margin:6px 0 11px}
+.jd-rama{display:grid;align-items:baseline;gap:12px;grid-template-columns:126px minmax(0,1fr);border-top:1px solid var(--borde);padding:11px 0;line-height:1.35}
+.jd-rama:last-child{padding-bottom:0}
+.jd-rama small{display:block;margin-top:3px}
+.jd-rama span{font-size:.97rem}
+.jd-ok{font-weight:700;color:var(--acento)}
+.jd-out,.jd-ahora .jd-top b{font-weight:700;color:#a72e20}
+[data-tema='oscuro'] .jd-out,[data-tema='oscuro'] .jd-ahora .jd-top b{color:#ffa395}
+.jd-details summary{cursor:pointer;font-weight:700}
+.jd-details[open] summary{margin-bottom:15px}
+#temporadaNav nav .px-btn{padding-inline:9px}
+@media(max-width:860px){
+ .jd-grid,.jd-doble{grid-template-columns:minmax(0,1fr)}
+ .jd-tres{gap:6px}
+ .jd-tres>div{padding:11px}
+ .jd-accesos,.jd-select{gap:7px}
+ .jd-rama{grid-template-columns:110px minmax(0,1fr)}
+ .jd-accesos .px-btn{flex:1 1 235px}
+}
+@media(max-width:540px){
+ .jd-rivales{grid-template-columns:minmax(0,1fr) 64px minmax(0,1fr)}
+ .jd-rivales>.px-club,.jd-rivales>.px-club:first-child{flex-direction:column;text-align:center;justify-content:center}
+ .jd-rivales>b{font-size:1.18rem}
+ .jd-tres{grid-template-columns:1fr}
+ .jd-tres>div{display:flex;align-items:center;gap:12px;flex-wrap:wrap}
+ .jd-tres b{order:-1;font-size:1.35rem;margin:0}
+ .jd-tres p{margin:0;flex-basis:100%}
+ .jd-rama{grid-template-columns:96px minmax(0,1fr);gap:8px}
+ .jd-mini,.jd-cuenta,.jd-details{padding:13px}
+ .jd-rama span{font-size:.94rem}
+}
+</style>
 
 </head>
 <body>
@@ -4945,6 +5005,8 @@ function PanelTemporada({ d, ini, esc, camiseta, cuentas, abrir, oficial, estado
     $ = (id) => document.getElementById(id);
   const secciones = {
     resumen: 'Resumen',
+    vivo: 'En vivo',
+    hoy: 'Hoy',
     partidos: 'Partidos',
     tablas: 'Tablas',
     playoffs: 'Playoffs',
@@ -5177,6 +5239,11 @@ function PanelTemporada({ d, ini, esc, camiseta, cuentas, abrir, oficial, estado
       <div class="px-strip"><span class="px-dot ${haySim() ? 'px-fake' : ''}"></span><b>${marca()}</b><span class="px-count">${cantidad ? contar(cantidad, 'resultado de prueba', 'resultados de prueba') : contar(d.liga.partidos.filter(T.final).length, 'partido de liga confirmado', 'partidos de liga confirmados')}</span>
       ${anterior ? boton('deshacer', 'Deshacer', 'px-link') : ''}${haySim() ? boton('limpiar', 'Borrar simulación', 'px-link') : ''}</div>
       <div id="pxNoti" hidden role="status"></div>`;
+    if(modoReal()){
+      nav.querySelector('#pxModo').hidden=true;
+      nav.querySelector('[data-accion="todo"]').hidden=true;
+      nav.querySelector('.px-strip').innerHTML='<span class="px-dot"></span><b>Jornada real</b><span class="px-count">Tu simulación queda guardada aparte</span>';
+    }
     const a = nav.querySelector('[aria-pressed="true"]');
     if (a && a.offsetLeft + a.offsetWidth > a.parentNode.clientWidth)
       a.parentNode.scrollLeft = a.offsetLeft - 20;
@@ -5186,6 +5253,326 @@ function PanelTemporada({ d, ini, esc, camiseta, cuentas, abrir, oficial, estado
         ayuda('El navegador bloquea el guardado local. Podés guardar el escenario en Exportar.'),
       );
   }
+  // Estas vistas parten del corte real. Nunca heredan ni modifican los pronósticos del lector.
+  const agendaReal = () => d.jornada?.partidos || [];
+  const vivos = () => agendaReal().filter(p => p.parcial);
+  const modoReal = () => ['vivo', 'hoy'].includes(u.pag);
+  const hh = z => z ? new Date(z).toLocaleTimeString('es-AR', {timeZone:'America/Argentina/Buenos_Aires',hour:'2-digit',minute:'2-digit',hour12:false}) : '—';
+  const diaAR = dia => dia ? new Date(dia+'T12:00:00-03:00').toLocaleDateString('es-AR',{timeZone:'America/Argentina/Buenos_Aires',day:'numeric',month:'short'}) : '';
+  const esGrupo = p => p.t==='lib' && p.k===3 || p.t==='sud' && p.k===1;
+  const torneoReal = p => p.t==='liga' ? torneoFecha(p.f) : [p.torneo, esGrupo(p) ? (p.grupo || 'Grupos') : T.rondas[p.t]?.[p.k], p.tramo].filter(Boolean).join(' · ');
+  const comoVa = p => p.g ? 'Final' : p.incidencia || (p.parcial ? 'En vivo · '+p.reloj : p.hora ? p.hora+' hs' : 'Hora a confirmar');
+  const tanteador = p => (p.g || p.parcial)?.join(' – ') || 'vs.';
+  function atajosDia() {
+    const n=vivos().length;
+    return '<div class="jd-accesos">'+
+      boton('ir:vivo','<span class="jd-luz '+ (n?'jd-pulso':'') +'"></span>'+(n ? contar(n,'partido en vivo','partidos en vivo') : 'En vivo')+' · Tablas al momento','px-light')+
+      boton('ir:hoy','Qué se juega cada equipo','px-dark')+'</div>';
+  }
+  function estadoVivo(){
+    const j=d.jornada;
+    if(!j) return aviso('Sólo hay datos del corte guardado. La consulta de la jornada está desactivada.');
+    const hora=j.consulta ? 'Consulta de las '+hh(j.consulta)+' · Hora argentina' : 'Consultando la jornada…';
+    const faltan=j.fallos?.length ? aviso('Consulta incompleta en '+esc(j.fallos.join(', '))+'. Se muestran los datos disponibles. Los parciales sin verificar se excluyen de las tablas.') : '';
+    return '<div class="jd-hora"><span class="jd-luz '+(vivos().length?'jd-pulso':'')+'"></span>'+esc(hora)+
+      (j.ciclos ? ' · '+contar(j.ciclos,'consulta','consultas')+' desde el inicio del servidor' : '')+'</div>'+faltan;
+  }
+  function datosPartido(p){
+    const res=p.g || p.parcial, pen=p.pen || p.tanda;
+    const marca = p.parcial ? 'jd-ahora' : '';
+    return '<div class="jd-ficha '+marca+'"><div class="jd-top"><small>'+esc(torneoReal(p))+'</small><b>'+esc(comoVa(p))+'</b></div>'+
+      '<div class="jd-rivales">'+cuadro(p.a)+'<b>'+esc(tanteador(p))+'</b>'+cuadro(p.b)+'</div>'+
+      (pen?'<p class="jd-global">Penales '+esc(pen.join(' – '))+'</p>':'')+
+      (p.ida?'<p class="jd-global">Ida '+esc(p.ida.join(' – '))+(res?' · Global '+(p.ida[0]+res[0])+' – '+(p.ida[1]+res[1]):'')+'</p>':'')+
+      '</div>';
+  }
+  function definirLlave(p){
+    const g=p.g||p.parcial;
+    if(p.incidencia) return 'Hay que esperar la resolución del partido.';
+    if(p.tramo==='Ida') return 'Primer partido de la serie. El pase se define en la vuelta.';
+    if(p.tramo==='Serie'||p.tramo==='Vuelta'&&!p.ida) return 'Falta confirmar los datos de la serie para calcular el global.';
+    const final=['si','sa'].includes(p.t)||T.rondas[p.t]?.[p.k]==='Final';
+    const verbo=final?'sería campeón':'pasaría de ronda', logrado=final?'salió campeón':'pasó de ronda';
+    const dif=p.ida?p.ida[0]-p.ida[1]:0;
+    const partes=[];
+    if(g){
+      const diferencia=dif+g[0]-g[1] || (p.pen ? p.pen[0]-p.pen[1] : 0);
+      if(diferencia) partes.push((p.g?'':'Por ahora, ')+nombre(diferencia>0?p.a:p.b)+' '+(p.g?logrado:verbo)+(p.pen?' por penales':'')+'.');
+      else partes.push(p.tanda?'La tanda está en curso.':'El '+(p.ida?'global':'partido')+' está igualado. Falta definir el ganador.');
+    }
+    if(!p.g){
+      if(dif) {
+        const n=Math.abs(dif);
+        partes.push('A '+nombre(dif>0?p.a:p.b)+' le alcanza con empatar'+(n>1?' o perder hasta por '+(n-1):'')+'. '+nombre(dif>0?p.b:p.a)+' necesita ganar por '+n+' para igualar el global y por '+(n+1)+' o más para pasar.');
+      } else partes.push(final?'El ganador se queda con el título.':'El que gana avanza. El que pierde queda eliminado de este torneo.');
+    }
+    if(!p.g && p.t==='lib' && p.k===2) partes.push('El perdedor sigue en la Sudamericana.');
+    return partes.join(' ');
+  }
+  function grupoReal(p){
+    const g=d.copas?.[names[p.t]]?.grupos?.find(x=>x.partidos.some(q=>q[1]===p.a&&q[2]===p.b));
+    if(!g)return null;
+    return {tipo:'grupo',id:names[p.t],desempate:'directos',equipos:Motor.equipos(g.partidos),ps:g.partidos,tarjetas:g.tarjetas};
+  }
+  function tablaGrupoDia(p,parciales){
+    const grupo=grupoReal(p);
+    if(!grupo)return ayuda('Falta completar el fixture de este grupo para calcular los puestos.');
+    const ps=grupo.ps.map(g=>{
+      const j=parciales&&vivos().find(x=>x.t===p.t&&x.k===p.k&&x.a===g[1]&&x.b===g[2]);
+      return j&&!T.final(g)?[...g.slice(0,3),...j.parcial,'finalizado']:g;
+    });
+    const rows=Motor.ordenar(Motor.sumar(grupo.equipos,ps),ps,'directos',[],ps.every(T.final)?grupo.tarjetas:null);
+    return grilla(['Pos.','Equipo','Pts','PJ','DG','Destino provisorio'],rows.map(x=>[
+      x.lo===x.hi?x.lo:x.lo+'–'+x.hi,cuadro(x.t),x.p,x.pj,x.dg,
+      x.lo!==x.hi ? 'A definir': p.t==='lib' ? ['Octavos','Octavos','Sudamericana','Eliminado'][x.lo-1] : ['Octavos','Playoff','Eliminado','Eliminado'][x.lo-1]
+    ]),'px-pos');
+  }
+  function tablaMinuto(){
+    const prev=T.vista(d,T.nuevo()), libre=T.nuevo(), enCancha=new Set();
+    const liga=vivos().filter(p=>p.t==='liga');
+    for(const p of liga){
+      libre.liga[T.idLiga([p.f,p.a,p.b])]=p.parcial;
+      enCancha.add(p.a);enCancha.add(p.b);
+    }
+    const incluir=u.parciales!==false;
+    const foto=incluir?T.vista(d,libre):prev;
+    const f=liga[0]?.f || d.liga.partidos.find(g=>!T.final(g))?.[0] || 30;
+    const id=u.vivoTab || (f<=15?'ap':'cl'),prom=id==='prom',anual=id==='anual';
+    const lista=prom?foto.pr:foto.tablas[id];
+    const orig=prom?prev.pr:prev.tablas[id];
+    const hayJuego=lista.some(x=>x.pj);
+    const h=['Pos.','Equipo',prom?'Prom.':'Pts','PJ',prom?'Pts':'DG','Situación'];
+    const raw=[];
+    const rows=lista.map((r,i)=>{
+      const puesto=prom?(r.prom==null?'—':lista.findIndex(x=>x.prom===r.prom)+1):(!hayJuego?'—':r.lo===r.hi?r.lo:r.lo+'–'+r.hi);
+      const old=orig.find(x=>x.t===r.t);
+      const mov=!prom&&incluir&&old?.lo===old?.hi&&r.lo===r.hi?old.lo-r.lo:0;
+      let sit='—',cl='';
+      if(anual||prom){
+        const via=foto.cupos.via.get(r.t);
+        if(anual&&via){cl=via.tipo;sit=destinos[cl]||'A definir';}
+        if(foto.bajas.ambos.includes(r.t)){
+          cl=foto.bajas.definidos?.includes(r.t)?'baja':'duda';
+          sit=cl==='baja'?'En descenso':'Desempate';
+        }
+      } else if(hayJuego && r.hi<=16){sit='En octavos';cl='directa';}
+      else if(hayJuego && r.lo<=16){sit='A definir';cl='duda';}
+      const numeros=[prom?(r.prom==null?'—':formato(r.prom,3)):r.p,r.pj,prom?r.p:r.dg];
+      raw.push([puesto,r.t,...numeros,sit]);
+      const activo=enCancha.has(r.t)&& (prom||anual||liga.some(p=>[p.a,p.b].includes(r.t)&&(p.f<=15)===(id==='ap')));
+      const row=[puesto,cuadro(r.t)+(activo?' <span class="jd-luz jd-pulso" title="En juego"></span>':'')+
+          (mov?'<small class="px-delta '+(mov<0?'neg':'')+'">'+(mov>0?'▲':'▼')+Math.abs(mov)+'</small>':''),
+        ...numeros,cl?etiqueta(sit,cl):sit];
+      row.clase=(u.club===r.t?'px-hi ':'')+(!prom&&!anual&&i===15?'px-corte ':'')+'px-row-'+cl;
+      return row;
+    });
+    const titulo=tabNames[id]+(incluir&&liga.length?' · Provisoria':' · Sólo finales');
+    exportables(titulo,h,raw);
+    let html=navs('vtab',tabNames,id)+sec(titulo,ayuda('La línea de octavos está en el puesto 16. La Anual y los promedios suman sólo la fase regular. Los cupos y el descenso muestran cómo quedaría la tabla si terminara ahora.')+
+      (!hayJuego?aviso('Sin resultados en esta tabla. Los clubes aún no tienen posición definida.'):'')+grilla(h,rows,'px-pos'),
+      navs('vmodo',{si:'Con parciales',no:'Sólo finales'},incluir?'si':'no'));
+    const vistos=new Set();
+    for(const p of vivos().filter(esGrupo)){
+      const clave=p.t+'-'+(p.grupo||p.a);
+      if(vistos.has(clave))continue;
+      vistos.add(clave);
+      html+=sec(esc(torneoReal(p))+(incluir?' · Provisoria':' · Sólo finales'),tablaGrupoDia(p,incluir));
+    }
+    return html;
+  }
+  function jornadaVisible(){
+    const hoy=d.jornada?.hoy;
+    const lista=agendaReal().filter(mostrarClub);
+    const agendados=lista.filter(p=>p.dia===hoy||p.parcial);
+    const proximo=lista.find(p=>p.dia>hoy&&!p.g&&!p.incidencia);
+    return {hoy,lista,agendados,proximo};
+  }
+  function vivo(){
+    const {hoy,lista,agendados,proximo}=jornadaVisible();
+    const actualmente=agendados.filter(p=>p.parcial),cerrados=agendados.filter(p=>p.g),faltan=agendados.filter(p=>!p.parcial&&!p.g);
+    const cards=ps=>'<div class="jd-grid">'+ps.map(p=>'<article class="jd-mini">'+datosPartido(p)+(p.t!=='liga'&&!esGrupo(p)?ayuda(definirLlave(p)):'')+'</article>').join('')+'</div>';
+    let html=head('En vivo'+(hoy?' · '+diaAR(hoy):''),boton('ir:hoy','Qué se juega hoy','px-dark'),'Los puntos y los pases son provisorios hasta el final. Se excluyen tus simulaciones.')+estadoVivo();
+    if(actualmente.length)html+=cards(actualmente);
+    else html+=aviso((u.club?nombre(u.club)+' no tiene partidos en juego':'Sin partidos en juego')+' en los datos disponibles.'+
+      (proximo?' La próxima jornada registrada es el '+diaAR(proximo.dia)+'.':''));
+    if(faltan.length||cerrados.length)html+='<details class="jd-details" '+(!actualmente.length&&agendados.length<=6?'open':'')+'><summary>Otros partidos de hoy · '+faltan.length+' pendientes y '+cerrados.length+' finalizados</summary>'+cards([...faltan,...cerrados])+'</details>';
+    return html+tablaMinuto();
+  }
+  const clavesHoy={octavos:'Octavos',lib:'Libertadores 2028',sud:'Alguna copa 2028',titulo:'Ganar la Anual'};
+  function competenciaDia(p,foto){
+    if(esGrupo(p)){
+      const b=grupoReal(p);
+      if(!b)return;
+      return {b,objetivo:Cuentas.objetivos(b,d.anio).find(o=>o.id===(p.t==='lib'?'octavos':'sigue'))};
+    }
+    const meta=u.jdMeta||'octavos', anual=meta!=='octavos';
+    const b={tipo:'liga',id:anual?'anual':p.f<=15?'apertura':'clausura',equipos:d.liga.equipos,
+      desempate:d.liga.desempate,ps:d.liga.partidos.filter(g=>anual||(g[0]<=15)===(p.f<=15)),
+      plazas:{...d.liga.plazas,libertadores:foto.cupos.n,directos:[...foto.cupos.fijos.keys()]}};
+    return {b,objetivo:Cuentas.objetivos(b,d.anio).find(o=>o.id===meta)};
+  }
+  function ayudaTerceros(c,otros) {
+    const M=Motor;
+    if(otros.length===0||c.pend.length>36)return '';
+    // Sólo se enuncia una condición si funciona aun dejando todos los demás partidos libres.
+    const relevantes=otros.filter(g=>g.slice(1,3).some(t=>{
+      const r=c.base.get(t);
+      return c.habilitados.includes(t)&&r.p<=c.me.p+3*c.me.restan&&r.p+3*r.restan>=c.me.p;
+    }));
+    if(!relevantes.length)return '';
+    const decide=(x,est)=>est==='si'?'Asegura si '+x:'Queda fuera si '+x;
+    const con=(z,g,r)=>M.cambiar(z,new Map([[g,M.fijar(g,g[1],r)]]));
+    // En la última jornada los partidos son disjuntos. Para cada signo se cuenta
+    // cuántos rivales llegan al piso del club o lo superan. Se publica un ejemplo
+    // suficiente, dejando libres las canchas que no son necesarias.
+    if(c.b.tipo==='liga'&&!c.own.length&&c.pend.every(g=>g.slice(1,3).every(t=>c.base.get(t).restan===1))){
+      const reglas=[];
+      for(const est of ['si','no']){
+        const cuenta=(t,z)=>Number(c.habilitados.includes(t)&&c.base.get(t).p+M.pts(z)>=c.me.p+(est==='si'?0:1));
+        const candidatas=relevantes.map(g=>{
+          const v=M.signos.map(z=>cuenta(g[1],z)+cuenta(g[2],-z));
+          const opt=est==='si'?Math.min(...v):Math.max(...v);
+          return {g,s:M.signos.filter((z,i)=>v[i]===opt),peso:Math.max(...v)-Math.min(...v)};
+        }).filter(z=>z.peso).sort((a,b)=>b.peso-a.peso || b.s.length-a.s.length);
+        const necesarias=[];
+        let caso=c;
+        for(const opcion of candidatas){
+          necesarias.push(opcion);
+          caso=con(caso,opcion.g,opcion.s[0]);
+          if(M.limites(caso).estado===est){
+            reglas.push(decide(Cuentas.lista(necesarias.map(Cuentas.condicion)),est)+'.');
+            break;
+          }
+        }
+      }
+      if(reglas.length)return reglas.join(' ');
+    }
+    const frases=[];
+    for(const g of relevantes.slice(0,6)){
+      const estados=M.signos.map(r=>M.resolver(con(c,g,r)));
+      for(const est of ['si','no']){
+        const s=M.signos.filter((_,i)=>estados[i]===est);
+        if(s.length&&s.length<3)frases.push(decide(Cuentas.condicion({g,s}),est));
+      }
+      if(frases.length)return frases.join('. ')+'.';
+    }
+    if(relevantes.length>=2&&relevantes.length<=4){
+      for(const [i,g] of relevantes.entries())for(const q of relevantes.slice(i+1)){
+        for(const r of M.signos)for(const s of M.signos){
+          const est=M.resolver(con(con(c,g,r),q,s));
+          if(est==='si'||est==='no')return decide(Cuentas.condicion({g,s:[r]})+' y '+Cuentas.condicion({g:q,s:[s]}),est)+'.';
+        }
+      }
+    }
+    return '';
+  }
+  function escenarios(p,t,foto,fecha){
+    const obj=competenciaDia(p,foto), M=Motor;
+    if(!obj)return;
+    const {b,objetivo:o}=obj;
+    const c=M.contexto(b,t,o),g=b.ps.find(q=>q[1]===p.a&&q[2]===p.b);
+    if(!g)return;
+    const actual=M.resolver(c);
+    const estado=actual==='si'?(c.directo?'Cupo directo':o.bien):actual==='no'?o.mal:actual==='desempate'?'Queda el desempate':'En carrera';
+    const filas=[], otros=c.pend.filter(q=>q!==g&&fecha.some(x=>x.a===q[1]&&x.b===q[2]&&x.t===p.t&&!x.incidencia));
+    if(!T.final(g)&&!p.incidencia&&!c.directo){
+      for(const [idx,signo] of M.signos.entries()){
+        const x=M.cambiar(c,new Map([[g,M.fijar(g,t,signo)]]));
+        const est=M.resolver(x), r=M.limites(x,otros);
+        let frase=est==='si'?o.bien+'.':est==='no'?o.mal+'.':est==='desempate'?'Se define por desempate.':'';
+        const ayuda=!frase&&actual==='abierto'?ayudaTerceros(x,otros):'';
+        if(ayuda)frase=ayuda;
+        if(!frase && !x.own.length){
+          frase=otros.length?'Depende de otros resultados o del desempate.':x.pend.length?'Espera otros partidos.':'Importan los criterios de desempate.';
+        }
+        if(!frase){
+          const brecha=(c.rows[c.cut-1]?.p??0)-x.me.p;
+          frase=brecha>0?'Queda a '+Cuentas.puntos(brecha)+' del corte actual.':brecha===0?'Iguala el puntaje del corte.':'Supera el corte actual por '+Cuentas.puntos(-brecha)+'.';
+        }
+        filas.push({rotulo:['Si gana','Si empata','Si pierde'][idx],puntos:x.me.p,frase,est,ayuda:!!ayuda,
+          rango:r.exacto?Cuentas.rango(r):''});
+      }
+    }
+    const kind=actual==='si'?'hecho':actual==='no'?'fuera':'';
+    return {t,puntos:c.me.p,pj:c.me.pj,estado,filas,kind,
+      asegura:!kind&&filas.some(r=>r.est==='si'||r.frase.includes('Asegura si')),pierde:!kind&&filas.some(r=>r.est==='no'||r.frase.includes('Queda fuera si')),
+      depende:!kind&&filas.some(r=>r.ayuda||r.frase.startsWith('Depende de otros'))};
+  }
+  function fichaCuenta(x){
+    const chip=x.kind==='hecho'?'directa':x.kind==='fuera'?'baja':x.asegura?'directa':x.pierde?'baja':'';
+    const estado=x.asegura&&x.pierde?'En definición':x.asegura?'Puede asegurar':x.pierde?'Puede quedar afuera':x.depende?'Mira otras canchas':x.estado;
+    return '<article class="jd-cuenta"><div class="jd-top">'+cuadro(x.t)+etiqueta(esc(estado),chip)+'</div>'+
+      ayuda(Cuentas.puntos(x.puntos)+' en '+contar(x.pj,'partido')+' · Sólo finales')+
+      x.filas.map(r=>'<div class="jd-rama"><div><b>'+r.rotulo+'</b><small>'+r.puntos+' pts'+(r.rango?' · '+r.rango:'')+'</small></div><span class="'+(r.est==='si'?'jd-ok':r.est==='no'?'jd-out':'')+'">'+esc(r.frase)+'</span></div>').join('')+'</article>';
+  }
+  function hoy(){
+    const {hoy,proximo,agendados,lista}=jornadaVisible();
+    if(!hoy)return head('Qué se juega cada equipo')+estadoVivo();
+    const dias=[...new Set([hoy,...lista.filter(p=>p.dia>=hoy).map(p=>p.dia)])];
+    const fechaElegida=dias.includes(u.jdDia)?u.jdDia:agendados.length?hoy:proximo?.dia||hoy;
+    const fechas=Object.fromEntries(dias.map(dia=>[dia,dia===hoy?'Hoy · '+diaAR(dia):diaAR(dia)+' · '+[...new Set(lista.filter(p=>p.dia===dia).map(p=>p.t==='liga'?torneoFecha(p.f):p.torneo))].join(' / ')]));
+    const fecha=agendaReal().filter(p=>p.dia===fechaElegida||fechaElegida===hoy&&p.parcial);
+    const primera=lista.find(p=>p.t==='liga'&&!p.g&&p.dia>=hoy);
+    const turno=fecha.filter(mostrarClub);
+    let html=head('Qué se juega cada equipo',boton('ir:vivo','Ver en vivo','px-dark'),'Se calculan las variantes con resultados confirmados, sin tus pronósticos ni los parciales.')+
+      '<div class="jd-select">'+op('jdDia',fechas,fechaElegida,'Día de partidos')+
+      (primera&&primera.dia!==fechaElegida?boton('dia:'+primera.dia,'Próxima jornada de Liga','px-light'):'')+'</div>';
+    if(!agendados.length&&fechaElegida!==hoy)html+=ayuda('Hoy no hay partidos registrados para esta selección. Estás viendo el '+diaAR(fechaElegida)+'.');
+    if(!turno.length)return html+aviso('Sin partidos en el día elegido. Podés cambiar de fecha o de club.');
+    if(turno.some(p=>!p.hora&&!p.g&&!p.parcial))html+=ayuda('Las fechas sin horario son de referencia y pueden cambiar.');
+    const liga=turno.some(p=>p.t==='liga'), meta=u.jdMeta||'octavos';
+    const foto=T.vista(d,T.nuevo());
+    if(liga){
+      html+=navs('metaDia',clavesHoy,meta)+ayuda(meta==='octavos'?'Pasan los 16 primeros de cada torneo.':meta==='titulo'?'El objetivo es terminar primero en la Anual.':'Se consideran los cupos actuales por la Anual, sin los clubes con plaza directa. Los campeones y los descensos pueden cambiar el reparto.');
+      html+=ayuda('Los puestos muestran el rango por puntos al cierre del día con los partidos identificados. En caso de igualdad pueden definir los goles. Las combinaciones de otras canchas son ejemplos suficientes y puede haber más de una vía.');
+    }
+    const todos=[],raw=[];
+    const pasivos=[];
+    const ligaDelDia=fecha.find(p=>p.t==='liga'&&!p.incidencia&&!p.g);
+    if(ligaDelDia){
+      const {b,objetivo}=competenciaDia(ligaDelDia,foto);
+      const otros=b.ps.filter(g=>Motor.faltan(g)&&fecha.some(p=>p.t==='liga'&&!p.incidencia&&p.a===g[1]&&p.b===g[2]));
+      if(otros.length&&b.ps.filter(Motor.faltan).length<=36){
+        for(const t of b.equipos){
+          if(u.club&&t!==u.club||otros.some(g=>Motor.juega(g,t)))continue;
+          const c=Motor.contexto(b,t,objetivo);
+          if(Motor.resolver(c)!=='abierto')continue;
+          const depende=ayudaTerceros(c,otros);
+          if(!depende)continue;
+          pasivos.push('<div class="jd-cuenta">'+cuadro(t)+ayuda(esc(depende))+'</div>');
+          raw.push([ligaDelDia.f<=15?'Apertura':'Clausura',t,c.me.p,depende,'','','']);
+          todos.push({t,depende:true,asegura:depende.includes('Asegura si'),pierde:depende.includes('Queda fuera si')});
+        }
+      }
+    }
+    const cuerpo=turno.map(p=>{
+      let body='';
+      if(p.t==='liga'||esGrupo(p)){
+        const cs=[p.a,p.b].filter(t=>!u.club||u.club===t).map(t=>escenarios(p,t,foto,fecha)).filter(Boolean);
+        for(const x of cs){
+          todos.push(x);
+          raw.push([torneoReal(p),x.t,x.puntos,x.estado,...x.filas.map(r=>r.puntos+' pts · '+r.frase)]);
+        }
+        body=(esGrupo(p)?ayuda(p.t==='lib'?'Objetivo · Octavos de la Libertadores. El tercero va al playoff de la Sudamericana.':'Objetivo · Seguir en la Sudamericana. El primero pasa a octavos y el segundo al playoff.'):'')+
+          (cs.length?'<div class="jd-doble">'+cs.map(fichaCuenta).join('')+'</div>':ayuda('Falta completar los cruces del grupo para calcular los escenarios.'));
+      }else{
+        const texto=definirLlave(p);
+        body='<div class="jd-llave">'+texto+'</div>';
+        raw.push([torneoReal(p),p.a+' – '+p.b,'',texto,'','','']);
+      }
+      return '<section class="px-box jd-previa">'+datosPartido(p)+body+'</section>';
+    }).join('');
+    if(todos.length){
+      const resumen=[['asegura','Pueden asegurar'],['pierde','Pueden quedar afuera'],['depende','Miran otras canchas']];
+      html+='<div class="jd-tres">'+resumen.map(([k,l])=>{
+        const ts=todos.filter(x=>x[k]).map(x=>x.t);
+        return '<div><small>'+l+'</small><b>'+ts.length+'</b>'+(ts.length?'<p>'+ts.map(nombre).join(' · ')+'</p>':'')+'</div>';
+      }).join('')+'</div>';
+    }
+    exportables('Jornada '+fechaElegida,['Torneo','Equipo','Pts','Situación','Si gana','Si empata','Si pierde'],raw);
+    return html+(pasivos.length?sec('Se definen en otras canchas','<div class="jd-grid">'+pasivos.join('')+'</div>'):'')+'<div class="jd-lista">'+cuerpo+'</div>';
+  }
+
   function resumen() {
     const c = v.cam,
       n = v.ctx.ps.filter((x) => !!x.g).length,
@@ -5194,7 +5581,7 @@ function PanelTemporada({ d, ini, esc, camiseta, cuentas, abrir, oficial, estado
       p = nd.find((x) => !x.g) || nd.at(-1);
     const f = p.p[0],
       tituloLiga = torneoFecha(f);
-    let html = `<div class="px-inicio">
+    let html = `<div id="jdEntrar">${atajosDia()}</div><div class="px-inicio">
       <div class="px-portada"><div class="cancha" aria-hidden="true"><i></i><b></b></div>
       <div class="px-top"><span>${n === 450 ? 'Escenario completo' : p.g ? 'Último resultado' : 'Por jugar'}</span><span>${tituloLiga}</span></div>
       <div class="px-encuentro"><div>${kit(p.a)}<strong>${nombre(p.a)}</strong></div><div class="px-vs">${p.g ? p.g.join(' – ') : 'VS'}</div><div>${kit(p.b)}<strong>${nombre(p.b)}</strong></div></div>
@@ -6033,7 +6420,7 @@ function PanelTemporada({ d, ini, esc, camiseta, cuentas, abrir, oficial, estado
     );
     return (
       head('Datos de partida', boton('importar', 'Abrir escenario', 'px-light')) +
-      estadoResultados() +
+      estadoVivo() + estadoResultados() +
       sec(
         'Cómo se calculan las proyecciones',
         `<div class="px-texto"><p>Los dos años de arrastre tienen 32 partidos cada uno. Dejá la celda vacía si el equipo no jugó en Primera. Un cero significa que jugó y no sumó.</p>
@@ -6264,6 +6651,8 @@ function PanelTemporada({ d, ini, esc, camiseta, cuentas, abrir, oficial, estado
     if ($('cuerpo').firstChild) $('cuerpo').replaceChildren();
     const render = {
       resumen,
+      vivo,
+      hoy,
       partidos,
       tablas,
       playoffs: llaves,
@@ -6348,6 +6737,10 @@ function PanelTemporada({ d, ini, esc, camiseta, cuentas, abrir, oficial, estado
     const [accion, a, b] = button.dataset.accion.split(':'),
       id = slug(),
       k = u.paso[id];
+    if (accion === 'vtab') u.vivoTab=a;
+    if (accion === 'vmodo') u.parciales=a==='si';
+    if (accion === 'metaDia') u.jdMeta=a;
+    if (accion === 'dia') u.jdDia=a;
     if (accion === 'ir') {
       if (!Object.hasOwn(secciones, a)) return;
       u.pag = a;
@@ -6517,6 +6910,9 @@ function PanelTemporada({ d, ini, esc, camiseta, cuentas, abrir, oficial, estado
   function select(e) {
     const { id, value } = e.target;
     switch (id) {
+      case 'jdDia':
+        u.jdDia=value;
+        break;
       case 'pxModo':
         u.modo = value;
         return;
@@ -6528,6 +6924,7 @@ function PanelTemporada({ d, ini, esc, camiseta, cuentas, abrir, oficial, estado
       case 'pxCamino':
       case 'pxEquipo':
         u.club = value;
+        u.jdDia = null;
         u.pt = '';
         reciente = { id: $('torneo').value, t: value, o: $('objetivo').value };
         for (const id of ['lib', 'sud']) {
@@ -6607,6 +7004,23 @@ function PanelTemporada({ d, ini, esc, camiseta, cuentas, abrir, oficial, estado
       }
       u.arbol = true;
       pintar();
+    },
+    refrescar: (siguiente) => {
+      const resto=({jornada,estadoFuente,...otros})=>JSON.stringify(otros);
+      if(resto(siguiente)!==resto(d))return false;
+      const cambia=JSON.stringify(siguiente.jornada?.partidos)!==JSON.stringify(d.jornada?.partidos)
+        || siguiente.jornada?.hoy!==d.jornada?.hoy;
+      d.jornada=siguiente.jornada;
+      d.estadoFuente=siguiente.estadoFuente;
+      if (u.pag==='vivo'||u.pag==='datos'||(u.pag==='hoy'&&cambia)){
+        const abierto=el.querySelector('details.jd-details')?.open;
+        const izquierdas=[...el.querySelectorAll('.px-scroll')].map(x=>x.scrollLeft);
+        pintar();
+        const detalle=el.querySelector('details.jd-details');
+        if(detalle&&abierto!=null)detalle.open=abierto;
+        el.querySelectorAll('.px-scroll').forEach((x,i)=>x.scrollLeft=izquierdas[i]||0);
+      } else if(cambia&&u.pag==='resumen'&&$('jdEntrar'))$('jdEntrar').innerHTML=atajosDia();
+      return true;
     },
     estado: () => ({ s, ui: u }),
     desmontar: () => {
@@ -7452,6 +7866,7 @@ else{
       if(!anterior&&publicado(b.id)&&$('ventana').open&&$('contenido').querySelector('.bolilleros,#fases'))abrirOficial(b.id);
       if(JSON.stringify(args.datos)===JSON.stringify(datos)){if(publicado(b.id)&&!$('abrirCuadro'))pintar();alto();return}
       if($('ventana').open||document.activeElement?.tagName==='INPUT'){alto();return}
+      if(panel?.refrescar(args.datos)){alto();return}
     }catch(e){console.warn('Se mantienen las últimas actas verificadas.',e.message);return}
   }
   esStreamlit=true;cargar(args.datos,actual);alto();
