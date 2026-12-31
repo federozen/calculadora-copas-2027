@@ -106,31 +106,46 @@ class Jornada(unittest.TestCase):
         self.assertEqual(self.datos(p)[1], [])
 
 
-class Respaldo(unittest.TestCase):
-    def recibir(self, ev, demora=0):
-        from jornada import desde_google
-        marca = (AHORA - timedelta(seconds=demora)).isoformat()
-        return desde_google(dict(version=1, anio=2027, consultas=1, consulta=marca,
-                                 eventos=[dict(t="liga", ev=ev, leido=marca)],
-                                 correctos=list(TORNEOS), fallos=[]), AHORA)
+class Continuidad(unittest.TestCase):
+    def test_reloj_del_servidor_sin_lector(self):
+        # Dos ciclos completos sin llamar a leer() ni a ninguna función de Streamlit.
+        from threading import Event, Lock
+        from types import SimpleNamespace
+        from unittest.mock import patch
+        from jornada import Monitor
 
-    def test_parcial_solo_ante_fallo_y_reciente(self):
-        from jornada import con_respaldo
-        extra = self.recibir(en_juego(), 60)
-        self.assertEqual(con_respaldo(dict(eventos={}, fallos=[]), extra, AHORA)["eventos"], {})
-        directo = dict(eventos={}, fallos=["liga"], consulta=AHORA)
-        corte = con_respaldo(directo, extra, AHORA)
-        self.assertEqual(corte["eventos"]["liga-120"]["origen"], "Google")
-        self.assertEqual(corte["google"]["recuperados"], 1)
-        self.assertEqual(self.recibir(en_juego(), 400)["eventos"], {})
-        with self.assertRaises(ValueError):
-            self.recibir(en_juego(), 901)
+        class Reloj:
+            def __init__(self):
+                self.intervalos = []
 
-    def test_final_en_respaldo_y_conflicto(self):
-        from jornada import con_respaldo
-        extra = self.recibir(ejemplo(), 300)
-        directo = dict(eventos={}, fallos=["liga"])
-        recuperado = con_respaldo(directo, extra, AHORA)
-        self.assertEqual(recuperado["eventos"]["liga-120"]["g"], [1, 0])
-        directo["eventos"]["liga-120"] = leer_evento("liga", ejemplo(goles=(0, 2)), AHORA)
-        self.assertEqual(con_respaldo(directo, extra, AHORA)["eventos"]["liga-120"]["g"], [0, 2])
+            def wait(self, segundos):
+                self.intervalos.append(segundos)
+
+            def clear(self):
+                pass
+
+        proceso = SimpleNamespace(lock=Lock(), estado={}, listo=Event(), despertar=Reloj(), lectura=0)
+        refs = iter([proceso, proceso, None])
+        with patch("jornada.datetime") as hora, patch("jornada.time.monotonic", return_value=900), \
+                patch("jornada.recolectar", return_value=({}, set())) as datos:
+            hora.now.return_value = AHORA
+            Monitor._reloj(lambda: next(refs))
+        self.assertEqual(datos.call_count, 2)
+        self.assertEqual(proceso.estado["ciclos"], 2)
+        self.assertEqual(proceso.despertar.intervalos, [300, 300])
+
+    def test_activo_sin_lectores_mantiene_el_minuto(self):
+        from threading import Event, Lock
+        from types import SimpleNamespace
+        from unittest.mock import patch, Mock
+        from jornada import Monitor
+
+        vivo = leer_evento("liga", en_juego(), AHORA)
+        proceso = SimpleNamespace(lock=Lock(), estado={}, listo=Event(), despertar=Mock(), lectura=0)
+        refs = iter([proceso, None])
+        with patch("jornada.datetime") as hora, patch("jornada.time.monotonic", return_value=900), \
+                patch("jornada.recolectar", return_value=({"liga-120": vivo}, set())):
+            hora.now.return_value = AHORA
+            Monitor._reloj(lambda: next(refs))
+        self.assertEqual(proceso.estado["ciclos"], 1)
+        proceso.despertar.wait.assert_called_once_with(60)
