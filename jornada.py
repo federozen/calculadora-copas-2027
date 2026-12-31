@@ -4,8 +4,6 @@ from collections import Counter
 from concurrent.futures import ThreadPoolExecutor
 from datetime import datetime, timedelta
 import json
-from pathlib import Path
-import re
 from threading import Event, Lock, Thread
 import time
 from urllib.request import Request, urlopen
@@ -14,16 +12,6 @@ import weakref
 from fuente import ARG, FIN, INICIO, ORIGEN, TORNEOS, goles, resumir, texto
 from sincronizar import COPAS, FINAL, GRUPOS, NOMBRES, clasificar, clubes, diccionario, par
 
-# La aplicación de Google sólo expone resultados. No contiene credenciales.
-def url_respaldo():
-    try:
-        valor = Path(__file__).with_name("respaldo_url.txt").read_text("utf-8").strip()
-    except (OSError, UnicodeError):
-        return ""
-    return valor if re.fullmatch(r"https://script\.google\.com/macros/s/[a-zA-Z0-9_-]+/exec", valor) else ""
-
-
-URL_RESPALDO = url_respaldo()
 INCIDENCIAS = {
     "POSTPON": "Postergado", "SUSPEN": "Suspendido", "CANCEL": "Cancelado",
     "ABANDON": "Suspendido", "DELAY": "Demorado", "INTERRUPT": "Interrumpido",
@@ -128,82 +116,6 @@ def renovar(anterior, ahora, consultar_lotes=recolectar):
                 ciclos=anterior.get("ciclos", 0) + 1)
 
 
-def desde_google(obj, ahora):
-    """Reconstruye el mismo formato que entrega la consulta directa, sin confiar en su estado."""
-    if obj.get("version") != 1 or obj.get("anio") != 2027 or not isinstance(obj["eventos"], list):
-        raise ValueError("Respaldo incompatible")
-    momento = datetime.fromisoformat(obj["consulta"].replace("Z", "+00:00")).astimezone(ARG)
-    if not -90 <= (ahora - momento).total_seconds() <= 900:
-        raise ValueError("Consulta de respaldo atrasada")
-    eventos = {}
-    for fila in obj["eventos"]:
-        try:
-            codigo = fila["t"]
-            if codigo not in TORNEOS:
-                continue
-            leido = datetime.fromisoformat(fila["leido"].replace("Z", "+00:00")).astimezone(ARG)
-            edad = (ahora - leido).total_seconds()
-            if edad < -90 or edad > 4 * 86400:
-                continue
-            p = leer_evento(codigo, fila["ev"], ahora)
-            if not p or ("g" not in p and edad > 390):
-                continue
-            if "parcial" in p:
-                p["origen"] = "Google"
-                p["leido"] = leido.isoformat(timespec="seconds")
-            eventos[codigo + "-" + p["id"]] = p
-        except ERRORES:
-            continue
-    fallos = set(TORNEOS) - set(obj["correctos"])
-    fallos.update(t for t in obj["fallos"] if t in TORNEOS)
-    return dict(eventos=eventos, consulta=momento, fallos=sorted(fallos),
-                ciclos=int(obj["consultas"]), cantidad=len(eventos))
-
-
-def leer_google(ahora):
-    try:
-        req = Request(URL_RESPALDO, headers={"Accept": "application/json", "User-Agent": "LigaCopas2027"})
-        with urlopen(req, timeout=7) as r:
-            return desde_google(json.loads(r.read(2_000_000)), ahora)
-    except ERRORES:
-        return {}
-
-
-def con_respaldo(estado, extra, ahora):
-    """ESPN directo prevalece. Google recupera ausencias si el dato sigue vigente."""
-    if not extra or (ahora - extra["consulta"]).total_seconds() > 900:
-        return dict(estado, google={"error": True})
-    resumen = {k: v for k, v in extra.items() if k != "eventos"}
-    resumen["consulta"] = resumen["consulta"].isoformat(timespec="seconds")
-    eventos = dict(estado["eventos"])
-    recuperados = 0
-    for i, p in extra["eventos"].items():
-        if i in eventos:
-            continue
-        if "parcial" in p:
-            if p["t"] not in estado["fallos"] or (ahora - datetime.fromisoformat(p["leido"])).total_seconds() > 390:
-                continue
-        eventos[i] = p
-        if "g" in p or "parcial" in p:
-            recuperados += 1
-    resumen["recuperados"] = recuperados
-    return dict(estado, eventos=eventos, google=resumen)
-
-
-def actualizar_monitor(estado, ahora, cache):
-    if not URL_RESPALDO:
-        return renovar(estado, ahora, lambda z: recolectar(z, not estado))
-    consultar = not cache or (ahora-cache["intento"]).total_seconds() >= 280 or (
-        estado.get("fallos") and (ahora-cache["intento"]).total_seconds() >= 60
-    )
-    with ThreadPoolExecutor(max_workers=1) as pool:
-        tarea = pool.submit(leer_google, ahora) if consultar else None
-        directo = renovar(estado, ahora, lambda z: recolectar(z, not estado))
-        if tarea:
-            cache.update(intento=ahora, datos=tarea.result())
-    return con_respaldo(directo, cache["datos"], ahora)
-
-
 class Monitor:
     """Un reloj por proceso activo, también después de que se cierre la última pestaña."""
 
@@ -218,13 +130,12 @@ class Monitor:
 
     @staticmethod
     def _reloj(ref):
-        cache = {}
         while (m := ref()) is not None:
             ahora = datetime.now(ARG)
             if ahora.date() > FIN + timedelta(days=1):
                 return
             try:
-                nuevo = actualizar_monitor(m.estado, ahora, cache)
+                nuevo = renovar(m.estado, ahora, lambda z: recolectar(z, not m.estado))
             except Exception:
                 nuevo = renovar(m.estado, ahora, lambda _: ({}, set(TORNEOS)))
             with m.lock:
@@ -260,8 +171,7 @@ def integrar(corte, estado, ahora):
         viejo = juegos.get(i)
         if viejo and ("g" in viejo or not compatible(viejo, p)):
             continue
-        if "parcial" in p and (caduco or (p.get("leido") and
-                (ahora - datetime.fromisoformat(p["leido"])).total_seconds() > 390)):
+        if "parcial" in p and caduco:
             continue
         juegos[i] = p
     return {**corte, "partidos": juegos}
@@ -283,7 +193,7 @@ def vista_dia(d, corte, estado, ahora):
             continue
         a, b = par_clubes
         fila = {"a": a, "b": b, "t": t, "k": k, "torneo": NOMBRES[t], "dia": p["fecha"]}
-        for campo in ("hora", "g", "pen", "reloj", "parcial", "tanda", "incidencia", "origen", "leido"):
+        for campo in ("hora", "g", "pen", "reloj", "parcial", "tanda", "incidencia"):
             if campo in p:
                 fila[campo] = p[campo]
         dudoso = (p["t"], p["id"]) in omitidos
@@ -327,7 +237,7 @@ def vista_dia(d, corte, estado, ahora):
             if dudoso and "g" in p and not z:
                 continue
         if "g" in fila:
-            for key in ("parcial", "reloj", "incidencia", "tanda", "origen", "leido"):
+            for key in ("parcial", "reloj", "incidencia", "tanda"):
                 fila.pop(key, None)
         filas.append(fila)
     tomados, partidos = set(), []
@@ -339,6 +249,6 @@ def vista_dia(d, corte, estado, ahora):
         tomados.add(llave)
         partidos.append(fila)
     hora = lambda z: z.astimezone(ARG).isoformat(timespec="seconds") if z else None
-    return dict(hoy=str(ahora.date()), google=estado.get("google"), consulta=hora(estado.get("consulta")), exito=hora(estado.get("exito")),
+    return dict(hoy=str(ahora.date()), consulta=hora(estado.get("consulta")), exito=hora(estado.get("exito")),
                 ciclos=estado.get("ciclos", 0), fallos=[NOMBRES[t] for t in estado.get("fallos", [])],
                 partidos=sorted(partidos, key=lambda x: (x["dia"], x.get("hora", "99:99"), x["torneo"], x["a"])))
