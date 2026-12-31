@@ -42,6 +42,15 @@ Para Streamlit Community Cloud, elegí la rama **main** y el archivo **app.py**.
 - En **Datos** se ven la hora de la última ejecución correcta cuando GitHub la informa, el último guardado, los partidos identificados, los resultados y las incidencias. En [GitHub Actions](https://github.com/federozen/calculadora-copas-2027/actions/workflows/resultados.yml) se puede consultar la hora de cada ejecución, incluso cuando no hubo novedades. Si faltan partidos o hay un fallo de escritorio, prevalece el resultado de la redacción en **datos_2027.json**.
 - Las correcciones de copas se cargan en simulador.resultados. La clave une el código del torneo, la ronda y la posición desde cero. Se indican los nombres en a y b, los goles en g y la tanda en pen. La vuelta se guarda en el mismo orden de equipos de la ida. Para grupos se usa copas y para sorteos oficiales se admite cuadros en la raíz. El servidor nunca publica las simulaciones de los lectores.
 
+## Respaldo de marcadores de Google
+
+El monitor admite un respaldo de Google Apps Script que puede funcionar con Streamlit suspendido. Para verificar su estado usá **Datos**. La línea **Respaldo de Google** aparece solamente si se configuró el enlace en el servidor. Muestra la hora de la última consulta, la cobertura y la cantidad de ciclos. El respaldo y la consulta directa leen ESPN. Si ESPN se interrumpe, ambos pueden perder cobertura.
+
+- **respaldo.gs** es el código del proyecto de Apps Script. **instalar** hace una lectura inicial y crea un único activador para **actualizar** cada cinco minutos. La función **doGet** sólo lee el resumen deportivo ya almacenado. No admite operaciones de escritura ni direcciones elegidas por el visitante. No usa correo, planillas ni archivos del usuario.
+- **respaldo_url.txt** contiene únicamente la URL pública de la implementación web de ese proyecto. Se admite una dirección HTTPS de Google Apps Script terminada en /exec. No se necesitan claves de acceso en el repositorio. Sin ese archivo, se mantienen las tareas de GitHub y Streamlit.
+- La aplicación exige que el último control tenga menos de 15 minutos. Si falla la consulta directa de un torneo, acepta un parcial de respaldo de hasta seis minutos y medio, identificado con su propia hora. Un marcador confirmado tiene prioridad. Los resultados recientes se conservan en Google hasta cuatro días. GitHub mantiene el histórico.
+- [Cuentas de la primera fecha](https://calculadora-copas-2027.streamlit.app/?vista=hoy&fecha=1). Con el parámetro fecha se puede abrir la próxima jornada identificada de una fecha de Liga de 1 a 30.
+
 ## Controles
 
 Las pruebas se ejecutan con `python -m unittest discover`. Para actualizar el archivo local usá `python fuente.py` y después `python sincronizar.py` para validar las identidades. El control de cobertura se ejecuta con `python fuente.py --control`.
