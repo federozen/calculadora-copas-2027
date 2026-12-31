@@ -104,3 +104,33 @@ class Jornada(unittest.TestCase):
         p = leer_evento("liga", en_juego(), AHORA)
         p["local"] = ["Otro", "", "90001", ""]
         self.assertEqual(self.datos(p)[1], [])
+
+
+class Respaldo(unittest.TestCase):
+    def recibir(self, ev, demora=0):
+        from jornada import desde_google
+        marca = (AHORA - timedelta(seconds=demora)).isoformat()
+        return desde_google(dict(version=1, anio=2027, consultas=1, consulta=marca,
+                                 eventos=[dict(t="liga", ev=ev, leido=marca)],
+                                 correctos=list(TORNEOS), fallos=[]), AHORA)
+
+    def test_parcial_solo_ante_fallo_y_reciente(self):
+        from jornada import con_respaldo
+        extra = self.recibir(en_juego(), 60)
+        self.assertEqual(con_respaldo(dict(eventos={}, fallos=[]), extra, AHORA)["eventos"], {})
+        directo = dict(eventos={}, fallos=["liga"], consulta=AHORA)
+        corte = con_respaldo(directo, extra, AHORA)
+        self.assertEqual(corte["eventos"]["liga-120"]["origen"], "Google")
+        self.assertEqual(corte["google"]["recuperados"], 1)
+        self.assertEqual(self.recibir(en_juego(), 400)["eventos"], {})
+        with self.assertRaises(ValueError):
+            self.recibir(en_juego(), 901)
+
+    def test_final_en_respaldo_y_conflicto(self):
+        from jornada import con_respaldo
+        extra = self.recibir(ejemplo(), 300)
+        directo = dict(eventos={}, fallos=["liga"])
+        recuperado = con_respaldo(directo, extra, AHORA)
+        self.assertEqual(recuperado["eventos"]["liga-120"]["g"], [1, 0])
+        directo["eventos"]["liga-120"] = leer_evento("liga", ejemplo(goles=(0, 2)), AHORA)
+        self.assertEqual(con_respaldo(directo, extra, AHORA)["eventos"]["liga-120"]["g"], [0, 2])
