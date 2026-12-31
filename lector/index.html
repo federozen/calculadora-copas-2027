@@ -5261,7 +5261,7 @@ function PanelTemporada({ d, ini, esc, camiseta, cuentas, abrir, oficial, estado
   const diaAR = dia => dia ? new Date(dia+'T12:00:00-03:00').toLocaleDateString('es-AR',{timeZone:'America/Argentina/Buenos_Aires',day:'numeric',month:'short'}) : '';
   const esGrupo = p => p.t==='lib' && p.k===3 || p.t==='sud' && p.k===1;
   const torneoReal = p => p.t==='liga' ? torneoFecha(p.f) : [p.torneo, esGrupo(p) ? (p.grupo || 'Grupos') : T.rondas[p.t]?.[p.k], p.tramo].filter(Boolean).join(' · ');
-  const comoVa = p => p.g ? 'Final' : p.incidencia || (p.parcial ? 'En vivo · '+p.reloj : p.hora ? p.hora+' hs' : 'Hora a confirmar');
+  const comoVa = p => p.g ? 'Final' : p.incidencia || (p.parcial ? (p.origen==='Google'?'Respaldo '+hh(p.leido)+' · ':'En vivo · ')+p.reloj : p.hora ? p.hora+' hs' : 'Hora a confirmar');
   const tanteador = p => (p.g || p.parcial)?.join(' – ') || 'vs.';
   function atajosDia() {
     const n=vivos().length;
@@ -5273,9 +5273,13 @@ function PanelTemporada({ d, ini, esc, camiseta, cuentas, abrir, oficial, estado
     const j=d.jornada;
     if(!j) return aviso('Sólo hay datos del corte guardado. La consulta de la jornada está desactivada.');
     const hora=j.consulta ? 'Consulta de las '+hh(j.consulta)+' · Hora argentina' : 'Consultando la jornada…';
-    const faltan=j.fallos?.length ? aviso('Consulta incompleta en '+esc(j.fallos.join(', '))+'. Se muestran los datos disponibles. Los parciales sin verificar se excluyen de las tablas.') : '';
+    const faltan=j.fallos?.length ? aviso('Consulta directa incompleta en '+esc(j.fallos.join(', '))+'. Se muestran los datos disponibles. Los parciales sin verificar se excluyen de las tablas.') : '';
+    const g=j.google;
+    const respaldo=!g?'':g.error?ayuda('Respaldo de Google sin lectura reciente. Se mantienen la consulta directa y el archivo de GitHub.'):
+      ayuda('Respaldo de Google · '+hh(g.consulta)+' hs · '+(6-g.fallos.length)+' de 6 torneos disponibles'+(g.recuperados?' · '+contar(g.recuperados,'marcador recuperado','marcadores recuperados'):'')+
+        (u.pag==='datos'?' · '+contar(g.ciclos,'consulta','consultas')+' desde la instalación · '+contar(g.cantidad,'partido identificado','partidos identificados'):'')+'.');
     return '<div class="jd-hora"><span class="jd-luz '+(vivos().length?'jd-pulso':'')+'"></span>'+esc(hora)+
-      (j.ciclos ? ' · '+contar(j.ciclos,'consulta','consultas')+' desde el inicio del servidor' : '')+'</div>'+faltan;
+      (j.ciclos ? ' · '+contar(j.ciclos,'consulta','consultas')+' desde el inicio del servidor' : '')+'</div>'+respaldo+faltan;
   }
   function datosPartido(p){
     const res=p.g || p.parcial, pen=p.pen || p.tanda;
@@ -5366,7 +5370,8 @@ function PanelTemporada({ d, ini, esc, camiseta, cuentas, abrir, oficial, estado
       row.clase=(u.club===r.t?'px-hi ':'')+(!prom&&!anual&&i===15?'px-corte ':'')+'px-row-'+cl;
       return row;
     });
-    const titulo=tabNames[id]+(incluir&&liga.length?' · Provisoria':' · Sólo finales');
+    const aplica=liga.some(p=>prom||anual||(p.f<=15)===(id==='ap'));
+    const titulo=tabNames[id]+(incluir&&aplica?' · Provisoria':incluir?'':' · Sólo finales');
     exportables(titulo,h,raw);
     let html=navs('vtab',tabNames,id)+sec(titulo,ayuda('La línea de octavos está en el puesto 16. La Anual y los promedios suman sólo la fase regular. Los cupos y el descenso muestran cómo quedaría la tabla si terminara ahora.')+
       (!hayJuego?aviso('Sin resultados en esta tabla. Los clubes aún no tienen posición definida.'):'')+grilla(h,rows,'px-pos'),
@@ -5388,7 +5393,7 @@ function PanelTemporada({ d, ini, esc, camiseta, cuentas, abrir, oficial, estado
     return {hoy,lista,agendados,proximo};
   }
   function vivo(){
-    const {hoy,lista,agendados,proximo}=jornadaVisible();
+    const {hoy,agendados,proximo}=jornadaVisible();
     const actualmente=agendados.filter(p=>p.parcial),cerrados=agendados.filter(p=>p.g),faltan=agendados.filter(p=>!p.parcial&&!p.g);
     const cards=ps=>'<div class="jd-grid">'+ps.map(p=>'<article class="jd-mini">'+datosPartido(p)+(p.t!=='liga'&&!esGrupo(p)?ayuda(definirLlave(p)):'')+'</article>').join('')+'</div>';
     let html=head('En vivo'+(hoy?' · '+diaAR(hoy):''),boton('ir:hoy','Qué se juega hoy','px-dark'),'Los puntos y los pases son provisorios hasta el final. Se excluyen tus simulaciones.')+estadoVivo();
@@ -5486,8 +5491,16 @@ function PanelTemporada({ d, ini, esc, camiseta, cuentas, abrir, oficial, estado
           frase=otros.length?'Depende de otros resultados o del desempate.':x.pend.length?'Espera otros partidos.':'Importan los criterios de desempate.';
         }
         if(!frase){
-          const brecha=(c.rows[c.cut-1]?.p??0)-x.me.p;
-          frase=brecha>0?'Queda a '+Cuentas.puntos(brecha)+' del corte actual.':brecha===0?'Iguala el puntaje del corte.':'Supera el corte actual por '+Cuentas.puntos(-brecha)+'.';
+          const foco=o.id==='titulo'?'en la punta':o.id==='octavos'?'en zona de octavos':o.id==='sigue'?'entre los dos primeros':o.id==='lib'?'en zona de Libertadores':'en zona de copas';
+          const afuera=o.id==='titulo'?'de la punta':o.id==='octavos'?'de los puestos de octavos':o.id==='sigue'?'de los dos primeros':o.id==='lib'?'de los puestos de Libertadores':'de los puestos de copas';
+          const posicion=r.hi<=o.k?'Cierra la jornada '+foco+'.':'Cierra el día fuera '+afuera+'.';
+          const brecha=(x.rows[x.cut-1]?.p??0)-x.me.p;
+          if(r.exacto && (r.hi<=o.k || r.lo>o.k)){
+            frase=posicion+(brecha>0?' Queda a '+Cuentas.puntos(brecha)+' del corte antes de los otros partidos.':'');
+          } else if(otros.length){
+            frase=(o.id==='titulo'?'Puede terminar el día en la punta':o.id==='octavos'?'Puede cerrar el día entre los 16':o.id==='lib'?'Puede quedar en zona de Libertadores':o.id==='sud'?'Puede quedar en zona de copas':'Puede quedar en zona de clasificación')+'. Influyen los otros partidos y los desempates.';
+            if(!r.exacto)frase='Sigue en carrera. Falta resolver otras canchas y posibles desempates.';
+          } else frase='El puesto al cierre depende del desempate. Sigue en carrera.';
         }
         filas.push({rotulo:['Si gana','Si empata','Si pierde'][idx],puntos:x.me.p,frase,est,ayuda:!!ayuda,
           rango:r.exacto?Cuentas.rango(r):''});
@@ -5503,28 +5516,32 @@ function PanelTemporada({ d, ini, esc, camiseta, cuentas, abrir, oficial, estado
     const estado=x.asegura&&x.pierde?'En definición':x.asegura?'Puede asegurar':x.pierde?'Puede quedar afuera':x.depende?'Mira otras canchas':x.estado;
     return '<article class="jd-cuenta"><div class="jd-top">'+cuadro(x.t)+etiqueta(esc(estado),chip)+'</div>'+
       ayuda(Cuentas.puntos(x.puntos)+' en '+contar(x.pj,'partido')+' · Sólo finales')+
-      x.filas.map(r=>'<div class="jd-rama"><div><b>'+r.rotulo+'</b><small>'+r.puntos+' pts'+(r.rango?' · '+r.rango:'')+'</small></div><span class="'+(r.est==='si'?'jd-ok':r.est==='no'?'jd-out':'')+'">'+esc(r.frase)+'</span></div>').join('')+'</article>';
+      x.filas.map(r=>'<div class="jd-rama"><div><b>'+r.rotulo+'</b><small>'+r.puntos+(r.puntos===1?' pt':' pts')+(r.rango?' · '+r.rango:'')+'</small></div><span class="'+(r.est==='si'?'jd-ok':r.est==='no'?'jd-out':'')+'">'+esc(r.frase)+'</span></div>').join('')+'</article>';
   }
   function hoy(){
     const {hoy,proximo,agendados,lista}=jornadaVisible();
     if(!hoy)return head('Qué se juega cada equipo')+estadoVivo();
-    const dias=[...new Set([hoy,...lista.filter(p=>p.dia>=hoy).map(p=>p.dia)])];
-    const fechaElegida=dias.includes(u.jdDia)?u.jdDia:agendados.length?hoy:proximo?.dia||hoy;
-    const fechas=Object.fromEntries(dias.map(dia=>[dia,dia===hoy?'Hoy · '+diaAR(dia):diaAR(dia)+' · '+[...new Set(lista.filter(p=>p.dia===dia).map(p=>p.t==='liga'?torneoFecha(p.f):p.torneo))].join(' / ')]));
+    const opciones=agendaReal().filter(p=>p.dia>=hoy&&(mostrarClub(p)||p.t==='liga'&&p.f%15>=12||p.t==='liga'&&p.f%15===0));
+    const dias=[...new Set([hoy,...opciones.map(p=>p.dia)])];
+    const sugerida=agendados.length?hoy:proximo?.dia||hoy;
+    const solicitada=Number(ini.fecha);
+    const fechaInicial=lista.find(p=>p.t==='liga'&&p.f===solicitada&&p.dia>=hoy)?.dia;
+    const fechaElegida=dias.includes(u.jdDia)?u.jdDia:fechaInicial||sugerida;
+    const fechas=Object.fromEntries(dias.map(dia=>[dia,dia===hoy?'Hoy · '+diaAR(dia):diaAR(dia)+' · '+[...new Set(opciones.filter(p=>p.dia===dia).map(p=>p.t==='liga'?torneoFecha(p.f):p.torneo))].join(' / ')]));
     const fecha=agendaReal().filter(p=>p.dia===fechaElegida||fechaElegida===hoy&&p.parcial);
     const primera=lista.find(p=>p.t==='liga'&&!p.g&&p.dia>=hoy);
     const turno=fecha.filter(mostrarClub);
     let html=head('Qué se juega cada equipo',boton('ir:vivo','Ver en vivo','px-dark'),'Se calculan las variantes con resultados confirmados, sin tus pronósticos ni los parciales.')+
       '<div class="jd-select">'+op('jdDia',fechas,fechaElegida,'Día de partidos')+
       (primera&&primera.dia!==fechaElegida?boton('dia:'+primera.dia,'Próxima jornada de Liga','px-light'):'')+'</div>';
-    if(!agendados.length&&fechaElegida!==hoy)html+=ayuda('Hoy no hay partidos registrados para esta selección. Estás viendo el '+diaAR(fechaElegida)+'.');
-    if(!turno.length)return html+aviso('Sin partidos en el día elegido. Podés cambiar de fecha o de club.');
+    if(fechaElegida!==hoy)html+=ayuda((!agendados.length?'Hoy no hay partidos registrados para esta selección. ':'')+'Estás viendo el '+diaAR(fechaElegida)+'. Las cuentas parten de los finales disponibles hasta hoy.');
+    if(!turno.length)html+=aviso('Sin partido propio el día elegido. Podés cambiar de fecha o de club.');
     if(turno.some(p=>!p.hora&&!p.g&&!p.parcial))html+=ayuda('Las fechas sin horario son de referencia y pueden cambiar.');
-    const liga=turno.some(p=>p.t==='liga'), meta=u.jdMeta||'octavos';
+    const liga=fecha.some(p=>p.t==='liga'), meta=u.jdMeta||'octavos';
     const foto=T.vista(d,T.nuevo());
     if(liga){
       html+=navs('metaDia',clavesHoy,meta)+ayuda(meta==='octavos'?'Pasan los 16 primeros de cada torneo.':meta==='titulo'?'El objetivo es terminar primero en la Anual.':'Se consideran los cupos actuales por la Anual, sin los clubes con plaza directa. Los campeones y los descensos pueden cambiar el reparto.');
-      html+=ayuda('Los puestos muestran el rango por puntos al cierre del día con los partidos identificados. En caso de igualdad pueden definir los goles. Las combinaciones de otras canchas son ejemplos suficientes y puede haber más de una vía.');
+      html+=ayuda('Los puestos indican cómo podría cerrar el día por puntos. Un puesto provisorio no asegura el objetivo final. En caso de igualdad pueden definir los goles. Las combinaciones de otras canchas son ejemplos suficientes y puede haber más de una vía.');
     }
     const todos=[],raw=[];
     const pasivos=[];
@@ -6924,7 +6941,7 @@ function PanelTemporada({ d, ini, esc, camiseta, cuentas, abrir, oficial, estado
       case 'pxCamino':
       case 'pxEquipo':
         u.club = value;
-        u.jdDia = null;
+        if(!u.jdDia && u.pag==='hoy')u.jdDia=$('jdDia')?.value;
         u.pt = '';
         reciente = { id: $('torneo').value, t: value, o: $('objetivo').value };
         for (const id of ['lib', 'sud']) {
