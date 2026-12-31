@@ -1,13 +1,13 @@
 """Liga y Copas 2027. Ejecutar con python -m streamlit run app.py."""
 
-from concurrent.futures import ThreadPoolExecutor
-from datetime import datetime, timedelta
+from datetime import datetime
 import json
 import os
 from pathlib import Path
 from urllib.request import Request, urlopen
 
-from fuente import ARG, ARCHIVO as MARCADORES, INICIO, FIN, ORIGEN, TORNEOS, cargar, resumir
+from fuente import ARG, ARCHIVO as MARCADORES, cargar
+from jornada import Monitor, integrar, vista_dia
 from sincronizar import aplicar
 
 import streamlit as st
@@ -95,72 +95,9 @@ def ultima_ejecucion():
     return None
 
 
-def consultar_dia(param):
-    """Una lectura corta en el servidor para complementar el corte durante la jornada."""
-    codigo, dia, hoy = param
-    slug = TORNEOS[codigo]
-    url = f"{ORIGEN}/{slug}/scoreboard?dates={dia:%Y%m%d}"
-    try:
-        with urlopen(
-            Request(url, headers={"Accept": "application/json", "User-Agent": "LigaCopas2027/1.0"}),
-            timeout=3,
-        ) as r:
-            obj = json.loads(r.read(8_000_000))
-        if not isinstance(obj["events"], list) or not any(l["slug"] == slug for l in obj["leagues"]):
-            return codigo, None
-    except (OSError, ValueError, TypeError, KeyError, IndexError, AttributeError):
-        return codigo, None
-    cierres = {}
-    for ev in obj["events"]:
-        try:
-            p = resumir(codigo, ev, hoy)
-        except (ValueError, TypeError, KeyError, IndexError, AttributeError):
-            continue
-        if p and "g" in p:
-            cierres[codigo + "-" + p["id"]] = p
-    return codigo, cierres
-
-
-@st.cache_data(ttl=180, show_spinner=False, max_entries=2)
-def recientes(hoy):
-    # La caché se comparte entre lectores y se limita a resultados, sin pronósticos.
-    dias = [d for d in [hoy - timedelta(days=1), hoy] if INICIO <= d <= FIN]
-    recibidos, faltantes = {}, set()
-    with ThreadPoolExecutor(max_workers=6) as pool:
-        for cod, lote in pool.map(consultar_dia, [(c, d, hoy) for d in dias for c in TORNEOS]):
-            if lote is None:
-                faltantes.add(cod)
-            else:
-                recibidos.update(lote)
-    return recibidos, faltantes, datetime.now(ARG)
-
-
-def complementar(corte, ahora):
-    if not INICIO <= ahora.date() <= FIN + timedelta(days=1):
-        return corte, ""
-    recientes_hoy, faltas, momento = recientes(ahora.date())
-    anteriores = st.session_state.get("cierres_recientes", {})
-    recibidos = {**anteriores, **recientes_hoy}
-    nuevos = {}
-    for clave, evento in recibidos.items():
-        anterior = corte["partidos"].get(clave)
-        if anterior:
-            if any(anterior[lado][2] != evento[lado][2] for lado in ("local", "visita")):
-                continue
-            # Un partido confirmado en el archivo lo corrige el proceso en segundo plano.
-            if "g" in anterior:
-                continue
-        nuevos[clave] = evento
-    st.session_state.cierres_recientes = nuevos
-    extra = ""
-    if faltas:
-        extra = " Consulta directa incompleta. Se mantiene el último corte disponible para los partidos faltantes."
-    else:
-        extra = f" Consulta directa de la jornada a las {momento:%H:%M} (hora argentina)."
-    if nuevos:
-        extra += " Incluye resultados recientes pendientes del próximo guardado."
-        corte = {**corte, "partidos": {**corte["partidos"], **nuevos}}
-    return corte, extra
+@st.cache_resource(show_spinner=False)
+def monitor():
+    return Monitor()
 
 
 def con_marcadores(base):
@@ -177,14 +114,16 @@ def con_marcadores(base):
         key=lambda c: str(c["guardado"]),
         reverse=True,
     )
+    estado = monitor().leer()
     for corte in ordenados:
         try:
             ahora = datetime.now(ARG)
-            ampliado, nota = complementar(corte, ahora)
+            ampliado = integrar(corte, estado, ahora)
             d = aplicar(base, ampliado)
+            d["jornada"] = vista_dia(d, ampliado, estado, ahora)
             ejecucion = ultima_ejecucion()
             d["estadoFuente"] = (
-                "La consulta de ESPN está programada cada 15 minutos con la app cerrada o abierta. "
+                "GitHub tiene programada la consulta de ESPN cada 15 minutos con la app cerrada o abierta. "
                 "GitHub puede demorarla. El archivo se guarda ante novedades y en el control diario."
             )
             if ejecucion:
@@ -195,7 +134,11 @@ def con_marcadores(base):
                     d["estadoFuente"] += " Pasó más de una hora desde esa ejecución."
             if (ahora - datetime.fromisoformat(corte["guardado"])).total_seconds() > 36 * 3600:
                 d["estadoFuente"] += " Atención, el último guardado tiene más de 36 horas."
-            d["estadoFuente"] += nota
+            d["estadoFuente"] += (
+                " El segundo control corre en Streamlit mientras el servidor esté activo, "
+                "incluso sin lectores. Durante la temporada revisa cada minuto con actividad y "
+                "cada cinco minutos en reposo. Los parciales sólo se utilizan en En vivo."
+            )
             st.session_state.ultimo_corte = corte
             return d
         except (ValueError, KeyError, IndexError, TypeError, AttributeError):
@@ -204,7 +147,7 @@ def con_marcadores(base):
     return base
 
 
-@st.fragment(run_every="60s")
+@st.fragment(run_every="30s")
 def mostrar():
     try:
         datos = con_marcadores(leer())
