@@ -5261,7 +5261,7 @@ function PanelTemporada({ d, ini, esc, camiseta, cuentas, abrir, oficial, estado
   const diaAR = dia => dia ? new Date(dia+'T12:00:00-03:00').toLocaleDateString('es-AR',{timeZone:'America/Argentina/Buenos_Aires',day:'numeric',month:'short'}) : '';
   const esGrupo = p => p.t==='lib' && p.k===3 || p.t==='sud' && p.k===1;
   const torneoReal = p => p.t==='liga' ? torneoFecha(p.f) : [p.torneo, esGrupo(p) ? (p.grupo || 'Grupos') : T.rondas[p.t]?.[p.k], p.tramo].filter(Boolean).join(' · ');
-  const comoVa = p => p.g ? 'Final' : p.incidencia || (p.parcial ? (p.origen==='Google'?'Respaldo '+hh(p.leido)+' · ':'En vivo · ')+p.reloj : p.hora ? p.hora+' hs' : 'Hora a confirmar');
+  const comoVa = p => p.g ? 'Final' : p.incidencia || (p.parcial ? 'En vivo · '+p.reloj : p.hora ? p.hora+' hs' : 'Hora a confirmar');
   const tanteador = p => (p.g || p.parcial)?.join(' – ') || 'vs.';
   function atajosDia() {
     const n=vivos().length;
@@ -5274,12 +5274,8 @@ function PanelTemporada({ d, ini, esc, camiseta, cuentas, abrir, oficial, estado
     if(!j) return aviso('Sólo hay datos del corte guardado. La consulta de la jornada está desactivada.');
     const hora=j.consulta ? 'Consulta de las '+hh(j.consulta)+' · Hora argentina' : 'Consultando la jornada…';
     const faltan=j.fallos?.length ? aviso('Consulta directa incompleta en '+esc(j.fallos.join(', '))+'. Se muestran los datos disponibles. Los parciales sin verificar se excluyen de las tablas.') : '';
-    const g=j.google;
-    const respaldo=!g?'':g.error?ayuda('Respaldo de Google sin lectura reciente. Se mantienen la consulta directa y el archivo de GitHub.'):
-      ayuda('Respaldo de Google · '+hh(g.consulta)+' hs · '+(6-g.fallos.length)+' de 6 torneos disponibles'+(g.recuperados?' · '+contar(g.recuperados,'marcador recuperado','marcadores recuperados'):'')+
-        (u.pag==='datos'?' · '+contar(g.ciclos,'consulta','consultas')+' desde la instalación · '+contar(g.cantidad,'partido identificado','partidos identificados'):'')+'.');
     return '<div class="jd-hora"><span class="jd-luz '+(vivos().length?'jd-pulso':'')+'"></span>'+esc(hora)+
-      (j.ciclos ? ' · '+contar(j.ciclos,'consulta','consultas')+' desde el inicio del servidor' : '')+'</div>'+respaldo+faltan;
+      (j.ciclos ? ' · '+contar(j.ciclos,'consulta','consultas')+' desde el inicio del servidor' : '')+'</div>'+faltan;
   }
   function datosPartido(p){
     const res=p.g || p.parcial, pen=p.pen || p.tanda;
