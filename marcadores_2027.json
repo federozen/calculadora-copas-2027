@@ -1,15 +1,15 @@
 {
  "anio": 2027,
- "barrido": "2026-12-30",
+ "barrido": "2026-12-31",
  "control": {
-  "ca": "2026-12-30",
-  "lib": "2026-12-30",
-  "liga": "2026-12-30",
-  "sa": "2026-12-30",
-  "si": "2026-12-30",
-  "sud": "2026-12-30"
+  "ca": "2026-12-31",
+  "lib": "2026-12-31",
+  "liga": "2026-12-31",
+  "sa": "2026-12-31",
+  "si": "2026-12-31",
+  "sud": "2026-12-31"
  },
- "guardado": "2026-12-30T13:31:11-03:00",
+ "guardado": "2026-12-31T06:55:01-03:00",
  "partidos": {
   "ca-401950219": {
    "fase": "round-of-64",
@@ -681,6 +681,27 @@
     "T. Suárez",
     "10163",
     "TRI"
+   ]
+  },
+  "lib-401945573": {
+   "fase": "first-stage",
+   "fecha": "2027-02-02",
+   "grupo": "",
+   "id": "401945573",
+   "local": [
+    "Real Potosí",
+    "Real Potosí",
+    "6051",
+    "RPO"
+   ],
+   "nota": "CONMEBOL Libertadores, First Stage",
+   "t": "lib",
+   "tramo": "1",
+   "visita": [
+    "Melgar",
+    "Melgar",
+    "7312",
+    "MGR"
    ]
   },
   "liga-401949749": {
@@ -3516,6 +3537,111 @@
     "Instituto",
     "2975",
     "IACC"
+   ]
+  },
+  "sud-401945525": {
+   "fase": "first-stage",
+   "fecha": "2027-02-23",
+   "grupo": "",
+   "id": "401945525",
+   "local": [
+    "Estudiantes de Mérida",
+    "Estudiantes",
+    "6038",
+    "EDM"
+   ],
+   "nota": "CONMEBOL Sudamericana, First Stage",
+   "t": "sud",
+   "tramo": "1",
+   "visita": [
+    "Academia Puerto Cabello",
+    "Puerto Cabello",
+    "18995",
+    "APC"
+   ]
+  },
+  "sud-401945529": {
+   "fase": "first-stage",
+   "fecha": "2027-02-23",
+   "grupo": "",
+   "id": "401945529",
+   "local": [
+    "Sportivo Ameliano",
+    "Ameliano",
+    "21313",
+    "CSA"
+   ],
+   "nota": "CONMEBOL Sudamericana, First Stage",
+   "t": "sud",
+   "tramo": "1",
+   "visita": [
+    "Sportivo Trinidense",
+    "Trinidense",
+    "7466",
+    "CST"
+   ]
+  },
+  "sud-401945538": {
+   "fase": "first-stage",
+   "fecha": "2027-02-23",
+   "grupo": "",
+   "id": "401945538",
+   "local": [
+    "Ñublense",
+    "Ñublense",
+    "7427",
+    "ÑUB"
+   ],
+   "nota": "CONMEBOL Sudamericana, First Stage",
+   "t": "sud",
+   "tramo": "1",
+   "visita": [
+    "Deportes Limache",
+    "Limache",
+    "19195",
+    "LIM"
+   ]
+  },
+  "sud-401945543": {
+   "fase": "first-stage",
+   "fecha": "2027-02-23",
+   "grupo": "",
+   "id": "401945543",
+   "local": [
+    "Libertad (Ecuador)",
+    "Libertad",
+    "21843",
+    "LIB"
+   ],
+   "nota": "CONMEBOL Sudamericana, First Stage",
+   "t": "sud",
+   "tramo": "1",
+   "visita": [
+    "Liga de Quito",
+    "LDU",
+    "4816",
+    "LDU"
+   ]
+  },
+  "sud-401945547": {
+   "fase": "first-stage",
+   "fecha": "2027-02-23",
+   "grupo": "",
+   "id": "401945547",
+   "local": [
+    "Independiente Medellín",
+    "Ind. Medellín",
+    "2690",
+    "DIM"
+   ],
+   "nota": "CONMEBOL Sudamericana, First Stage",
+   "t": "sud",
+   "tramo": "1",
+   "visita": [
+    "Once Caldas",
+    "Once Caldas",
+    "2919",
+    "CAL"
    ]
   }
  },
